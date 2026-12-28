@@ -1,0 +1,31 @@
+[
+ {
+  "name": "CONJ202_nuclease_dsDNA29_2OSTref",
+  "modelSeeds": [
+   "202008"
+  ],
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+     "count": 1,
+     "useStructureTemplate": false
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "GAGGCCTTCGGGCTCATAACCCGAAGGGA",
+     "count": 1
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "TCCCTTCGGGTTATGAGCCCGAAGGCCTC",
+     "count": 1
+    }
+   }
+  ],
+  "dialect": "alphafoldserver",
+  "version": 3
+ }
+]

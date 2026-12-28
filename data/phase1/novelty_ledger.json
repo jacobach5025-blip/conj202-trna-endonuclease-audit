@@ -1,0 +1,54 @@
+{
+ "checked_at": "2026-12-28 11:45-12:05 KST",
+ "queries_zero": {
+  "datacite": [
+   "genome-gazing/202",
+   "Claude Conjecture 202",
+   "Claude Conjecture #202",
+   "PF11645",
+   "YP_009788421",
+   "A0A288TXW0",
+   "NC_047796",
+   "2OST endonuclease",
+   "tRNA+homing endonuclease+insert+phage",
+   "PD-(D/E)XK+tRNA"
+  ],
+  "github_repo": [
+   "genome-gazing 202",
+   "PF11645",
+   "PDDEXK_5",
+   "YP_009788421",
+   "A0A288TXW0",
+   "NC_047796",
+   "EFP01 phage",
+   "tRNA homing endonuclease insert phage",
+   "I-Ssp6803I"
+  ],
+  "github_issues": [
+   "genome-gazing/202",
+   "PF11645",
+   "YP_009788421",
+   "A0A288TXW0",
+   "NC_047796"
+  ],
+  "europepmc": [
+   "\"Claude Conjecture\" AND 202",
+   "\"conjecture 202\"",
+   "YP_009788421",
+   "A0A288TXW0",
+   "NC_047796"
+  ],
+  "openalex": [
+   "NC_047796"
+  ]
+ },
+ "reference_only_hits": {
+  "datacite_ISsp6803I": "10.5281/zenodo.xxxx? -> \"The structure of a bacterial homing endonuclease : I-Ssp6803I\" (pre-existing structure paper record, not an audit)",
+  "datacite_EFP01": "2 records (intestinal bacteriophage papers, unrelated to #202)",
+  "epmc_pf11645": 7,
+  "epmc_ISsp6803I": 23,
+  "epmc_EFP01_phage": 11,
+  "note": "all pre-existing literature on the family/reference; none is an audit of #202"
+ },
+ "verdict": "0 teams (public indices) as of 2026-12-28 12:05 KST"
+}

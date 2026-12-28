@@ -1,0 +1,53 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This licence applies to the derived data (data/verified_numbers.json,
+data/phase1/), the figures (figures/), the AF3 input JSON files (inputs/) and
+the manuscript (MANUSCRIPT.md, MANUSCRIPT_KO.pdf) to the extent they are
+authored works of the author.
+
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (local build, not yet
+submitted), 2026-12-28.
+업데이트: 2026-12-28 13:25 KST
+
+You are free to:
+  • Share — copy and redistribute the material in any medium or format
+  • Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially
+
+Under the following terms:
+  • Attribution — You must give appropriate credit, provide a link to the
+    licence, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+  • No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the licence permits.
+
+No warranties are given. The full legal text of CC BY 4.0 is available at:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+AlphaFold Server output (summary confidence metrics, PAE-derived statistics,
+pLDDT, distances, contacts and Mg2+ geometry from the seven completed
+complex jobs: CONJ202_nuclease_tRNA73_native, seed 202001;
+CONJ202_nuclease_pretRNA536_native, seed 202004; CONJ202_nuclease_dsDNA29_native,
+seed 202006; CONJ202_nuclease_dsDNA29_shuffled, seed 202007;
+CONJ202_nuclease_dsDNA29_2OSTref, seed 202008;
+CONJ202_nuclease_dsDNA29_native_MG, seed 202010;
+CONJ202_nuclease_dsDNA29_shuffled_MG, seed 202011; 5 models each, 35 models in
+total) is NOT relicensed under CC BY 4.0: it remains subject to the AlphaFold
+Server Output Terms of Use (terms_of_use.md;
+https://alphafoldserver.com/output-terms). No AF3 output coordinates (mmCIF),
+full-data JSON, PAE matrices or MSAs are redistributed in this package.
+
+Public database records cited (NCBI RefSeq/GenBank NC_047796.1, NC_106557.1;
+UniProt A0A288TXW0, Q57253; InterPro IPR021671, IPR011856; Pfam PF11645;
+RCSB PDB 2OST; AlphaFold DB AF-Q57253-F1) remain subject to their providers'
+terms and are not relicensed here.
+
+Suggested attribution:
+  Gilboda (@gilboda1), Ph.D. "Independent computational audit of Claude
+  Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition,
+  35-model AlphaFold 3 template-free test of mature tRNA-73 and pre-tRNA-536
+  (RNA) versus 29-bp dsDNA native / shuffled / +/- Mg2+ / 2OST-reference."
+  Version 1.0.0 (local build, not yet submitted · DOI pending), 2026-12-28
+  (업데이트: 2026-12-28 13:25 KST). ORCID 0009-0007-7658-6561.

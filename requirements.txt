@@ -1,0 +1,7 @@
+numpy
+matplotlib
+reportlab
+pymupdf
+pypdf
+fonttools
+pillow

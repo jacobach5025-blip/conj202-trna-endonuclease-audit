@@ -1,0 +1,37 @@
+[
+ {
+  "name": "CONJ202_nuclease_dsDNA29_native_MG",
+  "modelSeeds": [
+   "202010"
+  ],
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+     "count": 1,
+     "useStructureTemplate": false
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "TATCATGACTGGCTGTTAACCAGTTCTTG",
+     "count": 1
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "CAAGAACTGGTTAACAGCCAGTCATGATA",
+     "count": 1
+    }
+   },
+   {
+    "ion": {
+     "ion": "MG",
+     "count": 1
+    }
+   }
+  ],
+  "dialect": "alphafoldserver",
+  "version": 3
+ }
+]

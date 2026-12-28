@@ -1,0 +1,485 @@
+{
+ "files": [
+  {
+   "file": "af3_202_nuclease_dsDNA29_2OSTref_notemplate.json",
+   "name": "CONJ202_nuclease_dsDNA29_2OSTref",
+   "seed": "202008",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "dna",
+     29
+    ],
+    [
+     "dna",
+     29
+    ]
+   ],
+   "tokens": 183,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "GAGGCCTTCGGGCTCATAACCCGAAGGGA",
+      "count": 1
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "TCCCTTCGGGTTATGAGCCCGAAGGCCTC",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_dsDNA29_native_MG_notemplate.json",
+   "name": "CONJ202_nuclease_dsDNA29_native_MG",
+   "seed": "202010",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "dna",
+     29
+    ],
+    [
+     "dna",
+     29
+    ],
+    [
+     "ion",
+     1
+    ]
+   ],
+   "tokens": 184,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "TATCATGACTGGCTGTTAACCAGTTCTTG",
+      "count": 1
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "CAAGAACTGGTTAACAGCCAGTCATGATA",
+      "count": 1
+     }
+    },
+    {
+     "ion": {
+      "ion": "MG",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_dsDNA29_native_notemplate.json",
+   "name": "CONJ202_nuclease_dsDNA29_native",
+   "seed": "202006",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "dna",
+     29
+    ],
+    [
+     "dna",
+     29
+    ]
+   ],
+   "tokens": 183,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "TATCATGACTGGCTGTTAACCAGTTCTTG",
+      "count": 1
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "CAAGAACTGGTTAACAGCCAGTCATGATA",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_dsDNA29_shuffled_notemplate.json",
+   "name": "CONJ202_nuclease_dsDNA29_shuffled",
+   "seed": "202007",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "dna",
+     29
+    ],
+    [
+     "dna",
+     29
+    ]
+   ],
+   "tokens": 183,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "GACCGGTCATTATTCTCTGATGCTGTATA",
+      "count": 1
+     }
+    },
+    {
+     "dnaSequence": {
+      "sequence": "TATACAGCATCAGAGAATAATGACCGGTC",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_monomer_notemplate.json",
+   "name": "CONJ202_nuclease_monomer",
+   "seed": "202009",
+   "chains": [
+    [
+     "protein",
+     125
+    ]
+   ],
+   "tokens": 125,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_pretRNA536_native_notemplate.json",
+   "name": "CONJ202_nuclease_pretRNA536_native",
+   "seed": "202004",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "rna",
+     536
+    ]
+   ],
+   "tokens": 661,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "rnaSequence": {
+      "sequence": "UUCACCUAUGAUGAAACGGUAUCAUGACUGGCUGUUUUUUCUGACCUGUAAUAUUGUUUAACUUUUAUGCUAAACUCAAAACAGAUUGGAAAUAUAACAGAAAUAAAAUGUAUGCUUGCCUUUUUAGAACAAGGAUACAACGUUUUAACCCCCUAUGGAGAUUGUGAAAGAUAUGAUUUUGUUGCUGAUAUAAAAGGAAAUCUUGUUAGAAUUCAAGUAAAAACUUCAAAAUUAGCAAGAAGAGGGAAUGGUUUCAAUUUCUCAAUGAGAAGUAGCAAUCGACAAAAUGGAGCAAUACUUCAUCACCGAUAUACCAAAGAAGAAAUUGAUUUCUUCGCAACAUAUUAUCAAGAUAAAUGUUAUCUAGUUCCCGUUGAAGAGUGUGGAGCAGAAAAAACAUUAAGACUUGACCCACCAGAAAAUGGUCAACGUUAUUCGAUGGCUGAAGAUUAUGAAUUGGAGGUUAUGUUGAAACGAUAUUAUGGCUGAUGUAGAAAGCAACCAGUUCUUGUAGGUUCAAGUCCUGCUAGGUGAGU",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_pretRNA536_shuffled_notemplate.json",
+   "name": "CONJ202_nuclease_pretRNA536_shuffled",
+   "seed": "202005",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "rna",
+     536
+    ]
+   ],
+   "tokens": 661,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "rnaSequence": {
+      "sequence": "AAUGUAAUAGCACAGGACUCAGUAUCUUAUCAUAAUUCAAUGAUUAGGAAUAAAACGCUAUUUGACAUUCCGGCUUGAGUUGUGCUUCCGUAACUACAUUUCCUCAUCAAUAACAUAGUUGAUUCCUAACAUAACUAAAUGAGAAACGCAUGUACUAAACUUUGGGGAUGAAAGCGAGCUGAAUGAAUUUAAACGGUUAAUAUACGCUUUUAUUAGUGUAAGUUAUGAUUUAAGCGUCGAAUGGGUCAGUGUUAUUCAGAUGAAUGAAUAUAGCUAGUGAAUGAUAGCGAUGUAAACUAAAAUCCUGUUAUGAAAAAGAGUAGAGAACCCGAGUCGGAAGUACCUUUGGGUAUUAAUAUUCAGAUGACGUUUCGGAAAAAAUUGAACAAUCUCUCGACACGGUGCUAUUAUUCAAUAUAUUGCCUGAAAUAUACGUAAAAUAAGUCGCUUUGGAAAUACGGAUUAGUACCUUACAGAUGUGCCGUUAUGCCAAAAAUAAAUAUUUAGUGCUAAAGUAGGAAUGAUGACGAAAUCAG",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_tRNA73_anticodonSwap_notemplate.json",
+   "name": "CONJ202_nuclease_tRNA73_anticodonSwap",
+   "seed": "202003",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "rna",
+     73
+    ]
+   ],
+   "tokens": 198,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "rnaSequence": {
+      "sequence": "UUCACCUAUGAUGAAACGGUAUCAUGACUGGCUUGUAACCAGUUCUUGUAGGUUCAAGUCCUGCUAGGUGAGU",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_tRNA73_native_notemplate.json",
+   "name": "CONJ202_nuclease_tRNA73_native",
+   "seed": "202001",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "rna",
+     73
+    ]
+   ],
+   "tokens": 198,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "rnaSequence": {
+      "sequence": "UUCACCUAUGAUGAAACGGUAUCAUGACUGGCUGUUAACCAGUUCUUGUAGGUUCAAGUCCUGCUAGGUGAGU",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "file": "af3_202_nuclease_tRNA73_shuffled_notemplate.json",
+   "name": "CONJ202_nuclease_tRNA73_shuffled",
+   "seed": "202002",
+   "chains": [
+    [
+     "protein",
+     125
+    ],
+    [
+     "rna",
+     73
+    ]
+   ],
+   "tokens": 198,
+   "kwargs": [
+    {
+     "proteinChain": {
+      "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+      "count": 1,
+      "useStructureTemplate": false
+     }
+    },
+    {
+     "rnaSequence": {
+      "sequence": "UUUUUCUGCGCUCGUUUACAUCGCGCGCAGGCCAAUUAAUGUAUUCUAUUGUUGGGCAAAGACGAGAGGUUAA",
+      "count": 1
+     }
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "cross_checks": {
+  "protein_all_equal_YP_009788421.1": true,
+  "protein_len": 125,
+  "tRNA73_native_len": 73,
+  "tRNA73_native_composition": {
+   "A": 17,
+   "C": 14,
+   "G": 18,
+   "U": 24
+  },
+  "tRNA73_anticodon_34_36": "GUU",
+  "tRNA73_shuffle": {
+   "len_equal": true,
+   "composition_equal": true,
+   "identity_pct": 24.7,
+   "longest_common_substring": 5,
+   "shuffled_composition": {
+    "A": 17,
+    "C": 14,
+    "G": 18,
+    "U": 24
+   }
+  },
+  "tRNA73_anticodonSwap": {
+   "len_equal": true,
+   "composition_equal": true,
+   "diff_positions": [
+    34,
+    35
+   ],
+   "anticodon_34_36": "UGU"
+  },
+  "pretRNA536": {
+   "len": 536,
+   "composition": {
+    "A": 190,
+    "C": 78,
+    "G": 106,
+    "U": 162
+   },
+   "shuffle_len_equal": true,
+   "shuffle_composition_equal": true,
+   "shuffle_identity_pct": 27.6,
+   "shuffle_longest_common_substring": 9
+  },
+  "dsDNA29_native": {
+   "top": "TATCATGACTGGCTGTTAACCAGTTCTTG",
+   "bottom": "CAAGAACTGGTTAACAGCCAGTCATGATA",
+   "len": 29,
+   "bottom_is_revcomp": true,
+   "top_equals_tRNA_gene_20_48": true,
+   "anticodon_in_29mer_15_17": "GTT"
+  },
+  "dsDNA29_shuffled": {
+   "top": "GACCGGTCATTATTCTCTGATGCTGTATA",
+   "bottom": "TATACAGCATCAGAGAATAATGACCGGTC",
+   "bottom_is_revcomp": true,
+   "len_equal": true,
+   "top_composition_equal": true,
+   "duplex_composition_equal": true,
+   "top_identity_pct": 24.1,
+   "top_longest_common_substring": 5
+  },
+  "dsDNA29_2OSTref": {
+   "top": "GAGGCCTTCGGGCTCATAACCCGAAGGGA",
+   "bottom": "TCCCTTCGGGTTATGAGCCCGAAGGCCTC",
+   "len": 29,
+   "bottom_is_revcomp": true,
+   "top_equals_2OST_entity1": true,
+   "anticodon_CAT_in_29mer_15_17": "CAT"
+  },
+  "dsDNA29_native_MG": {
+   "same_protein": true,
+   "same_dna_as_202006": true,
+   "ion": [
+    {
+     "ion": "MG",
+     "count": 1
+    }
+   ]
+  },
+  "insert_stem": {
+   "insert_len": 463,
+   "anticodon_DNA": "GTT",
+   "insert_last3": "AGC",
+   "anticodon_pairs": [
+    true,
+    true,
+    true
+   ],
+   "start5": "TTTTC",
+   "end_minus8_minus4": "TAGAA",
+   "start5_pairs": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "total_pairs": 7,
+   "out_of": 8
+  }
+ },
+ "seeds": {
+  "202008": "af3_202_nuclease_dsDNA29_2OSTref_notemplate.json",
+  "202010": "af3_202_nuclease_dsDNA29_native_MG_notemplate.json",
+  "202006": "af3_202_nuclease_dsDNA29_native_notemplate.json",
+  "202007": "af3_202_nuclease_dsDNA29_shuffled_notemplate.json",
+  "202009": "af3_202_nuclease_monomer_notemplate.json",
+  "202004": "af3_202_nuclease_pretRNA536_native_notemplate.json",
+  "202005": "af3_202_nuclease_pretRNA536_shuffled_notemplate.json",
+  "202003": "af3_202_nuclease_tRNA73_anticodonSwap_notemplate.json",
+  "202001": "af3_202_nuclease_tRNA73_native_notemplate.json",
+  "202002": "af3_202_nuclease_tRNA73_shuffled_notemplate.json"
+ },
+ "tokens": {
+  "af3_202_nuclease_dsDNA29_2OSTref_notemplate.json": 183,
+  "af3_202_nuclease_dsDNA29_native_MG_notemplate.json": 184,
+  "af3_202_nuclease_dsDNA29_native_notemplate.json": 183,
+  "af3_202_nuclease_dsDNA29_shuffled_notemplate.json": 183,
+  "af3_202_nuclease_monomer_notemplate.json": 125,
+  "af3_202_nuclease_pretRNA536_native_notemplate.json": 661,
+  "af3_202_nuclease_pretRNA536_shuffled_notemplate.json": 661,
+  "af3_202_nuclease_tRNA73_anticodonSwap_notemplate.json": 198,
+  "af3_202_nuclease_tRNA73_native_notemplate.json": 198,
+  "af3_202_nuclease_tRNA73_shuffled_notemplate.json": 198
+ },
+ "n_jobs": 10,
+ "total_tokens": 2774,
+ "errors_count": 0
+}

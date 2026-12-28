@@ -1,0 +1,25 @@
+[
+ {
+  "name": "CONJ202_nuclease_tRNA73_native",
+  "modelSeeds": [
+   "202001"
+  ],
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEEIDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG",
+     "count": 1,
+     "useStructureTemplate": false
+    }
+   },
+   {
+    "rnaSequence": {
+     "sequence": "UUCACCUAUGAUGAAACGGUAUCAUGACUGGCUGUUAACCAGUUCUUGUAGGUUCAAGUCCUGCUAGGUGAGU",
+     "count": 1
+    }
+   }
+  ],
+  "dialect": "alphafoldserver",
+  "version": 3
+ }
+]

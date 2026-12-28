@@ -1,0 +1,248 @@
+{
+ "conjecture": {
+  "id": "202",
+  "version": 3,
+  "status": "conjecture (Open)",
+  "released_at": "2026-12-17T16:20:59Z",
+  "content_sha256": "16335696b592fbdb365ad7c9e4766ed5691da0277eb1d8e89615fc8d849ec7d8",
+  "page_json_md5": "ac18aedcf14ffafbc7b50e5e1f4450ee",
+  "site_index_revision": 1797962665,
+  "site_index_md5": "1d577443832f940abcc03d96041f8638"
+ },
+ "genome": {
+  "accession": "NC_047796.1",
+  "length": 155053,
+  "organism": "Enterococcus phage EFP01",
+  "host": "Enterococcus faecium PFL01",
+  "cds": "105,353..105,730 (+)",
+  "cds_len_nt": 378
+ },
+ "protein": {
+  "accession": "YP_009788421.1",
+  "uniprot": "A0A288TXW0",
+  "length": 125,
+  "sha256": "20a4e879a4d94e3a1d4ed3350efb782f60a9a8d8942f9a6d72258ffc3d619c58",
+  "pfam": "PF11645 (PDDEXK_5)",
+  "interpro": [
+   "IPR021671",
+   "IPR011856"
+  ],
+  "gene3d": "3.40.1350.10",
+  "go": "GO:0003676",
+  "afdb_model": false,
+  "interpro_in_alphafold": false,
+  "interpro_structures": 0,
+  "hmm": {
+   "score_bits": 98.0,
+   "evalue": 2.468463749600105e-32,
+   "domain_ievalue": 2.754031064752801e-32,
+   "env": [
+    1,
+    117
+   ],
+   "ali": [
+    2,
+    116
+   ],
+   "hmm_cols": "16-137 (lacks cols 1-15 of 138)"
+  }
+ },
+ "tRNA": {
+  "mature_len": 73,
+  "pre_tRNA_len": 536,
+  "insert_len": 463,
+  "five_prime_exon": "105,242..105,277 (36 nt)",
+  "three_prime_exon": "105,741..105,777 (37 nt)",
+  "insert_coords": "105,278..105,740 (463 nt)",
+  "insert_leader_nt": 75,
+  "insert_ORF_nt": 378,
+  "insert_trailer_nt": 10,
+  "anticodon_34_36_DNA": "GTT",
+  "anticodon_isotype": "tRNA-Asn (GTT)",
+  "mature_sha256": "736e2a4d831c674bc69ae32eaf5ed244104b70a83b026c0126588e9b9f36de56",
+  "identical_to_NC_106557.1_tRNA_Asn_gtt_73nt": true,
+  "NC_106557.1_annotation": "complement(48347..48419) tRNA-Asn(gtt), 73 nt, Aragorn 1.2",
+  "mature_RNA": "UUCACCUAUGAUGAAACGGUAUCAUGACUGGCUGUUAACCAGUUCUUGUAGGUUCAAGUCCUGCUAGGUGAGU",
+  "mfe_structure_RNAfold": "(((((((((((((......))))).((((((.......))))))...(((((.......))))))))))))).",
+  "mfe_kcal": -22.1,
+  "pre_tRNA_MFE_kcal": -124.3,
+  "pre_tRNA_MFE_anticodon_pairs": {
+   "34": 499,
+   "35": 498,
+   "36": 497,
+   "33": 500,
+   "37-39": "496-494",
+   "40-41": "90-89"
+  },
+  "stem_pairs": {
+   "insert_len": 463,
+   "anticodon_DNA": "GTT",
+   "insert_last3": "AGC",
+   "anticodon_pairs": [
+    true,
+    true,
+    true
+   ],
+   "start5": "TTTTC",
+   "end_minus8_minus4": "TAGAA",
+   "start5_pairs": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "total_pairs": 7,
+   "out_of": 8
+  }
+ },
+ "reference_structure_2OST": {
+  "pdb": "2OST",
+  "resolution_A": 3.1,
+  "method": "X-RAY DIFFRACTION",
+  "protein": "I-Ssp6803I (UniProt Q57253; 150 aa; PDB construct 151 aa incl. M0/G1 tag)",
+  "assembly": "tetramer (chains A-D)",
+  "dna": "29 bp staggered duplex, chains Y/Z (entity 1/2)",
+  "dna_top": "GAGGCCTTCGGGCTCATAACCCGAAGGGA",
+  "dna_bottom": "TCTCCCTTCGGGTTATGAGCCCGAAGGCC",
+  "ions": "2 Ca2+ (A501, B502) at active sites",
+  "crystal_mutations": [
+   "E11Q",
+   "L16M",
+   "L21M",
+   "F55K"
+  ],
+  "catalytic_residues_lit": {
+   "D8": "helix alpha1",
+   "E11": "helix alpha1 (E11Q in 2OST)",
+   "D36": "strand beta2 (Ca ligand)",
+   "Q49": "strand beta3 (Ca ligand)",
+   "K51": "strand beta3 (general base)"
+  },
+  "distances_chainA_to_scissile_phosphate_Y18": {
+   "Ca_A501_to_Y18_OP1_A": 2.4,
+   "D36_OD2_to_Ca_A": 2.27,
+   "Q49_OE1_to_Ca_A": 2.26,
+   "V50_O_to_Ca_A": 2.27,
+   "D36_OD1_to_Y18_OP1_A": 2.9,
+   "Q49_OE1_to_Y18_OP1_A": 3.23,
+   "K51_NZ_to_Y18_P_A": 6.65,
+   "Q11_E11Q_OE1_to_Y18_OP1_A": 6.73,
+   "D8_OD1_to_Y18_P_A": 8.31
+  },
+  "anticodon_CAT_position_in_29mer": "15-17",
+  "Ca_phosphate": "Y18 OP1 (cleavage after 17 = after anticodon = tRNA 36/37 boundary)",
+  "afdb_Q57253": "AF-Q57253-F1 (v6, present)"
+ },
+ "catalytic_mapping_YP_009788421": {
+  "D22": "aligns I-Ssp6803I D36 (HMM col 36, D 13/13) - metal-binding",
+  "Q35": "aligns Q49 (HMM col 49, Q 13/13) - metal-binding amide",
+  "K37": "aligns K51 (HMM col 51, K 13/13) - general base",
+  "D17": "aligns Q57253 D31 (HMM col 31, D 10/13 + E 2/13)",
+  "D26": "aligns Q57253 D40 (HMM col 40, D 9/13 + E 2/13)",
+  "N_term_alpha1_D8_E11": "no aligned counterpart: EFP01 alignment starts at HMM col 16 (L2); 125 vs 150 aa"
+ },
+ "novelty": {
+  "datacite": {
+   "dc_claude_conjectures": 89,
+   "dc_claude_conjecture": 89,
+   "dc_gg202": 0,
+   "dc_conj202": 0,
+   "dc_conj_hash202": 0,
+   "dc_pf11645": 0,
+   "dc_YP_009788421": 0,
+   "dc_A0A288TXW0": 0,
+   "dc_NC_047796": 0,
+   "dc_EFP01": 2,
+   "dc_ISsp6803I": 1,
+   "dc_2OST": 0,
+   "dc_tRNA_insert": 0,
+   "dc_PDDEXK_tRNA": 0
+  },
+  "europepmc": {
+   "epmc_claude_all": 1,
+   "epmc_claude_202": 0,
+   "epmc_202": 0,
+   "epmc_pf11645": 7,
+   "epmc_YP_009788421": 0,
+   "epmc_A0A288TXW0": 0,
+   "epmc_NC_047796": 0,
+   "epmc_EFP01_phage": 11,
+   "epmc_ISsp6803I": 23,
+   "epmc_tRNA_HE": 182,
+   "epmc_tRNA_protein_splicing_phage": 3766,
+   "epmc_PDDEXK_tRNA": 180,
+   "epmc_phage_tRNA_intron": 1405
+  },
+  "github_repo": {
+   "gh_gg202": 0,
+   "gh_conj202": 576,
+   "gh_pf11645": 0,
+   "gh_PDDEXK5": 0,
+   "gh_YP_009788421": 0,
+   "gh_A0A288TXW0": 0,
+   "gh_NC_047796": 0,
+   "gh_EFP01": 0,
+   "gh_tRNA_insert_HE": 0,
+   "gh_ISsp6803I": 0,
+   "gh_2OST": null
+  },
+  "github_issues": {
+   "ghi_gg202": 0,
+   "ghi_conj202": 548350,
+   "ghi_pf11645": 0,
+   "ghi_YP_009788421": 0,
+   "ghi_A0A288TXW0": 0,
+   "ghi_NC_047796": 0,
+   "ghi_tRNA_HE_phage": 1
+  },
+  "openalex": {
+   "oa_claude_202": 5897,
+   "oa_pf11645": 3,
+   "oa_phage_tRNA_protein_splicing": 386,
+   "oa_tRNA_homing_endonuclease_phage": 825,
+   "oa_PDDEXK_tRNA": 748,
+   "oa_NC_047796": 0
+  },
+  "crossref": {
+   "cr_claude_202": 418835,
+   "cr_pf11645": 8717,
+   "cr_phage_tRNA_HE": 1518065,
+   "cr_tRNA_insert_phage": 76493,
+   "cr_PDDEXK_tRNA": 179756
+  },
+  "zenodo_api": "HTTP 403 (unusual traffic) - replaced by DataCite (covers Zenodo DOIs)",
+  "pinho_leaderboard_100_contains_202": false,
+  "evometer_contains_202": false,
+  "web": "atomgrants mirror page only (grant listing); no audit found"
+ },
+ "af3_inputs": {
+  "n_jobs": 10,
+  "total_tokens": 2774,
+  "errors": 0,
+  "tokens": {
+   "af3_202_nuclease_dsDNA29_2OSTref_notemplate.json": 183,
+   "af3_202_nuclease_dsDNA29_native_MG_notemplate.json": 184,
+   "af3_202_nuclease_dsDNA29_native_notemplate.json": 183,
+   "af3_202_nuclease_dsDNA29_shuffled_notemplate.json": 183,
+   "af3_202_nuclease_monomer_notemplate.json": 125,
+   "af3_202_nuclease_pretRNA536_native_notemplate.json": 661,
+   "af3_202_nuclease_pretRNA536_shuffled_notemplate.json": 661,
+   "af3_202_nuclease_tRNA73_anticodonSwap_notemplate.json": 198,
+   "af3_202_nuclease_tRNA73_native_notemplate.json": 198,
+   "af3_202_nuclease_tRNA73_shuffled_notemplate.json": 198
+  },
+  "seeds": {
+   "202008": "af3_202_nuclease_dsDNA29_2OSTref_notemplate.json",
+   "202010": "af3_202_nuclease_dsDNA29_native_MG_notemplate.json",
+   "202006": "af3_202_nuclease_dsDNA29_native_notemplate.json",
+   "202007": "af3_202_nuclease_dsDNA29_shuffled_notemplate.json",
+   "202009": "af3_202_nuclease_monomer_notemplate.json",
+   "202004": "af3_202_nuclease_pretRNA536_native_notemplate.json",
+   "202005": "af3_202_nuclease_pretRNA536_shuffled_notemplate.json",
+   "202003": "af3_202_nuclease_tRNA73_anticodonSwap_notemplate.json",
+   "202001": "af3_202_nuclease_tRNA73_native_notemplate.json",
+   "202002": "af3_202_nuclease_tRNA73_shuffled_notemplate.json"
+  }
+ }
+}
