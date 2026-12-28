@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 13:25 KST
+# 업데이트: 2026-12-28 23:15 KST
 """02_make_fig1_factorial.py — Figure 1: 7-condition (35-model) ipTM / PAE contrast with the 2x2 factorial dsDNA interaction.
 
   T    trna73_native          mature tRNA-Asn(GUU) 73 nt RNA           seed 202001
@@ -80,7 +80,7 @@ fig, axes = plt.subplots(2, 2, figsize=(13.0, 8.4))
 
 # ---- A: global ipTM ----
 ax = axes[0, 0]
-strip_panel(ax, "iptm", "global ipTM (higher = stronger interface)",
+strip_panel(ax, "iptm", "global ipTM (higher = higher interface prediction confidence)",
             "A  ipTM — 7 conditions × 5 models (bar = mean; range labelled)", (0.0, 0.96), "{:.2f}")
 ax.axhline(0.6, color="#888888", ls=":", lw=1.0)
 ax.text(0.02, 0.612, "ipTM 0.6 (guide)", fontsize=6.2, color="#666666")
@@ -131,19 +131,19 @@ ax.legend(fontsize=7.0, frameon=False, loc="upper left")
 ax.text(0.03, 0.045,
         "2×2 means (5 models each):   N 0.340  |  N+Mg 0.540  |  S 0.660  |  S+Mg 0.762\n"
         "Mg effect: N +0.200, S +0.102   ·   sequence effect: no Mg −0.320, +Mg −0.222\n"
-        "interaction: +0.098   ·   S > N in both Mg states (5/5 each)\n"
+        "interaction: +0.098   ·   ipTM S > N in both Mg states (25/25 cross-pairs each)\n"
         "not in 2×2: R 2OSTref ipTM 0.13–0.26 (m3–m4 detached, min 40.4–52.6 Å); P 0.10–0.27; T 0.09–0.15",
         transform=ax.transAxes, fontsize=5.9, color="#222222",
         bbox=dict(boxstyle="round,pad=0.35", fc="#F4F7FA", ec="#CBD3DD", lw=0.6))
 
-fig.suptitle("AF3 #202 — 7 conditions × 5 models (35 models): tRNA73 & pre-tRNA536 (RNA) vs dsDNA29 native / shuffled / ± Mg²⁺ / 2OSTref (template-free)",
-             fontsize=9.7, fontweight="bold", y=0.985)
-fig.text(0.5, 0.032,
-         "Chains verified per model from the output mmCIF and full-data token counts: A = YP_009788421.1 (125 aa) · "
-         "RNA jobs: B = 73 nt (T) or 536 nt (P) RNA · DNA jobs: top/bottom 29 nt (N,S: B/C; N+Mg,S+Mg: C/D; R: B/C) · Mg²⁺ jobs: B = MG, C/D = DNA (AF3 reordered chains).\n"
-         "One seed per condition: the 5 models are pseudo-replicates, not independent biological replicates. "
-         "Source: data/verified_numbers.json (ranges_means, factorial_2x2, models).",
-         ha="center", va="center", fontsize=5.9, color="#555555", linespacing=1.35)
+fig.suptitle("AF3 #202 — 7 conditions × 5 models (35 models): tRNA73 & pre-tRNA536 (RNA) vs dsDNA29 native / shuffled / ± Mg²⁺ / 2OSTref "
+             "(useStructureTemplate: false)",
+             fontsize=9.4, fontweight="bold", y=0.985)
+fig.text(0.5, 0.029,
+         "useStructureTemplate: false (7/7 job requests) = inference-time template blocking; the input MSA and the model's learned memory are retained.\n"
+         "Chains verified per model from output mmCIF/full-data token counts: A = YP_009788421.1 (125 aa) · RNA jobs B = 73/536 nt · DNA jobs top/bottom 29 nt (N,S: B/C; N+Mg,S+Mg: C/D; R: B/C) · Mg²⁺ jobs B = MG, C/D = DNA (AF3 reordered chains).\n"
+         "One seed per condition: the 5 models are pseudo-replicates, not independent biological replicates. Source: data/verified_numbers.json (ranges_means, factorial_2x2, models).",
+         ha="center", va="center", fontsize=5.5, color="#555555", linespacing=1.3)
 fig.tight_layout(rect=[0, 0.06, 1, 0.955])
 out = os.path.join(FIG, "fig1_factorial_iptm_pae")
 fig.savefig(out + ".png", dpi=300)

@@ -1,6 +1,6 @@
 # 🧬 Claude Conjecture #202 — phage tRNA 삽입물을 자르는 PD-(D/E)XK 뉴클레아제 · 1단계 정밀 해부 및 AF3 준비
 
-> **업데이트: 2026-12-28 12:11 KST**
+> **업데이트: 2026-12-28 23:15 KST** (v1.2.0 교정 반영 — 조성 오타·2OST DNA 기재·템플릿 표현 정리; Phase 1 원본 2026-12-28 12:11 KST, 수치 변경 없음)
 >
 > 작성: **Gilboda, Ph.D.** — 길보다 1인 연구실 배경 조사 (Phase 1, 로컬 전용 — 브라우저·메일·GitHub push·Zenodo·AF3 제출 없음)
 > 원문: https://conjectures.claude.com/genome-gazing/202 — *"Some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme"*, **Version 3**, released 2026-12-17T16:20:59Z
@@ -8,7 +8,7 @@
 
 | 항목 | 값 |
 | --- | --- |
-| **업데이트** | **2026-12-28 12:11 KST** |
+| **업데이트** | **2026-12-28 23:15 KST** (v1.2.0 교정 반영; Phase 1 원본 12:11 KST) |
 | 난제 | **#202** · `splicing` · v3 · **conjecture (Open)** · related 83, 113, 29, 138 |
 | 제목 | Some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme |
 | 카드 | "Protein-based tRNA splicing could extend beyond archaea and eukaryotes to the viruses of bacteria." |
@@ -162,7 +162,7 @@ PF11645.16 HMM(138 match states, GA 26.1)으로 `YP_009788421.1` 스캔:
 | --- | --- |
 | PDB | **2OST** — "The structure of a bacterial homing endonuclease: I-Ssp6803I", X-RAY 3.1 Å, released 2007-03-20 (Zhao, Bonocora, Shub, Stoddard; EMBO J 2007, doi 10.1038/sj.emboj.7601672, PMID 17410205) |
 | 단백질 | I-Ssp6803I (UniProt `Q57253`, 150 aa; PDB construct 151 aa: M0/G1 태그) · **tetramer** (chains A–D) |
-| DNA | **29 bp staggered duplex** — chain Y `GAGGCCTTCGGGCTCATAACCCGAAGGGA` (1–29), chain Z `TCTCCCTTCGGGTTATGAGCCCGAAGGCC` (30–58; 2 nt 5′ offset) |
+| DNA | **27 bp duplex + 2-nt overhangs** — chain Y `GAGGCCTTCGGGCTCATAACCCGAAGGGA` (1–29), chain Z `TCTCCCTTCGGGTTATGAGCCCGAAGGCC` (30–58; Z가 2 nt 5′ 어긋나 27 bp만 쌍을 이룸; GC 62.1%) |
 | 이온 | **Ca²⁺ 2개** (A501, B502) — 활성부위당 1개 |
 | 결정 construct 변이 | E11Q(촉매 불활성화) · L16M · L21M · F55K (PDB validation report) |
 | 촉매 잔기(문헌) | **D8 · E11 · D36 · Q49 · K51** — D36·Q49가 Ca²⁺ 배위, K51이 일반 염기; D8·E11은 α1 (E11Q·D8A 촉매 불활성) |
@@ -193,7 +193,7 @@ PF11645.16 HMM(138 match states, GA 26.1)으로 `YP_009788421.1` 스캔:
 | PDB에서 PF11645 | RCSB 검색 `annotation_id = PF11645` → **2OST 단 1건** |
 | AFDB의 PF11645 다른 구성원 | 일부 존재(예: `A0A0D8ZU93`, 163 aa, `AF-A0A0D8ZU93-F1` v6); T7 protein 5.3(`P03798`)·`A0A6M9Z3P4`은 모델 없음(404) |
 | 참조 `Q57253` in AFDB | `AF-Q57253-F1` v6 존재(참조용) |
-| **템플릿 순환 판정** | **대표 단백질은 AFDB 모델이 없어 AFDB 템플릿 순환은 해당 없음.** 다만 AF3가 PDB 2OST(I-Ssp6803I–DNA)나 다른 PF11645 AFDB 모델을 템플릿으로 잡을 수 있으므로, **본 입력 10종 전부 `useStructureTemplate: false`**로 template-free 고정 |
+| **템플릿 순환 판정** | **대표 단백질은 AFDB 모델이 없어 AFDB 템플릿 순환은 해당 없음.** 다만 AF3가 PDB 2OST(I-Ssp6803I–DNA)나 다른 PF11645 AFDB 모델을 템플릿으로 잡을 수 있으므로, **본 입력 10종 전부 `useStructureTemplate: false`**(추론 시 템플릿 차단; 입력 MSA·학습 기억 유지)로 고정 |
 
 ### 3.6 원문 417 삽입물·read 통계 재현 가능성
 
@@ -226,7 +226,7 @@ PF11645.16 HMM(138 match states, GA 26.1)으로 `YP_009788421.1` 스캔:
 1. 공개 12일째 **선행 감사 0팀**; 원문은 구조 예측을 전혀 하지 않아 **첫 구조 감사** 자리가 비어 있다.
 2. 대표 서열·경계·anticodon·stem·도메인·촉매 잔기가 전부 실측 확보 — 125 aa + 73 nt tRNA + 463-nt 삽입물(536-nt pre-tRNA)로 **토큰이 작다**(198–661; 서버 한도 5,000 대비 여유).
 3. 2OST(I-Ssp6803I–29 bp DNA, 3.1 Å)라는 같은 Pfam 패밀리의 **직접 참조 구조**와 촉매 거리 기준값이 있어 AF3 결과를 정량 비교할 수 있다.
-4. AFDB 모델 없음(404) → template-free가 자연스럽고, 입력 전부 `useStructureTemplate: false`로 순환성 차단.
+4. AFDB 모델 없음(404) → 추론 시 템플릿 차단(`useStructureTemplate: false`; MSA·학습 기억 유지)이 자연스럽고, 입력 전부 이 설정으로 순환성 차단.
 
 **약점 (냉정하게)**
 1. **핵심 주장은 RNA 절단 활성** — AF3는 결합·배치의 구조적 타당성만 보여 줄 수 있고 가수분해 화학은 증명 불가.
@@ -256,7 +256,7 @@ PF11645.16 HMM(138 match states, GA 26.1)으로 `YP_009788421.1` 스캔:
 | 4 | **`af3_202_nuclease_pretRNA536_native_notemplate.json`** ★ | 202004 | 125 + RNA 536 → **661** | `false` | 전구체 pre-tRNA 536 nt(삽입물 포함) — 실제 기질 |
 | 5 | `af3_202_nuclease_pretRNA536_shuffled_notemplate.json` | 202005 | 125 + 536 → **661** | `false` | ④ 조성 동일 셔플 (A190 C78 G106 U162; identity 27.6%, LCS 9) |
 | 6 | **`af3_202_nuclease_dsDNA29_native_notemplate.json`** ★ | 202006 | 125 + 29 + 29 → **183** | `false` | 자기 tRNA 유전자 20–48번 29 bp dsDNA(양성 대조) |
-| 7 | `af3_202_nuclease_dsDNA29_shuffled_notemplate.json` | 202007 | 125 + 29 + 29 → **183** | `false` | ⑥ 조성 동일 셔플(top A7 C6 G8 T8; bottom=revcomp; identity 24.1%, LCS 5) |
+| 7 | `af3_202_nuclease_dsDNA29_shuffled_notemplate.json` | 202007 | 125 + 29 + 29 → **183** | `false` | ⑥ 조성 동일 셔플(top A6 C6 G6 T11; bottom=revcomp; identity 24.1%, LCS 5) |
 | 8 | `af3_202_nuclease_dsDNA29_2OSTref_notemplate.json` | 202008 | 125 + 29 + 29 → **183** | `false` | 2OST 참조 DNA 29 bp |
 | 9 | `af3_202_nuclease_monomer_notemplate.json` | 202009 | 125 → **125** | `false` | apo 단량체 fold |
 | 10 | `af3_202_nuclease_dsDNA29_native_MG_notemplate.json` | 202010 | 125 + 29 + 29 + MG 1 → **184** | `false` | ⑥ + Mg²⁺ 1개(금속 자리 탐침) |
@@ -293,7 +293,7 @@ PF11645.16 HMM(138 match states, GA 26.1)으로 `YP_009788421.1` 스캔:
 4. 분할 tRNA-Asn(GTT): 5′ exon 105,242..105,277 (36 nt), 3′ exon 105,741..105,777 (37 nt), 삽입물 105,278..105,740 (463 nt = 75 leader + 378 ORF + 10 trailer), 성숙 tRNA **73 nt**, anticodon **34–36 GTT**; `NC_106557.1`의 주석 tRNA-Asn(gtt) 73 nt와 **100% 동일**; RNAfold MFE −22.1.
 5. 삽입물 stem: anticodon ↔ 삽입물 끝 3 nt **3/3** (G–C, U–G, U–A), 첫 5 nt ↔ −8..−4 **4/5** → **7/8**; 536-nt MFE(−124.3)에서도 성립.
 6. PF11645 HMM 98.0 bits, E 2.5×10⁻³²; I-Ssp6803I 촉매 D36/Q49/K51 ↔ EFP01 **D22/Q35/K37**; D31/D40 ↔ D17/D26; α1 D8/E11 대응 없음; 정렬 identity 26.1%.
-7. 2OST: 3.1 Å, tetramer, 29-bp staggered DNA, Ca²⁺ 2개; Ca²⁺–Y18 OP1 2.40 Å·D36 OD1–OP1 2.90 Å·Q49 OE1–OP1 3.23 Å·K51 NZ–P 6.65 Å; DNA anticodon 15–17, 절단면 17/18(= tRNA 36/37).
+7. 2OST: 3.1 Å, tetramer, 27-bp duplex + 2-nt 돌출 DNA(29-nt 가닥 Y/Z, GC 62.1%), Ca²⁺ 2개; Ca²⁺–Y18 OP1 2.40 Å·D36 OD1–OP1 2.90 Å·Q49 OE1–OP1 3.23 Å·K51 NZ–P 6.65 Å; DNA anticodon 15–17, 절단면 17/18(= tRNA 36/37).
 8. AFDB `A0A288TXW0` **모델 없음**(404); PF11645 PDB 구조는 **2OST 하나**; 입력 전부 `useStructureTemplate: false`.
 9. AF3 입력 **10종** 생성·검증(오류 0, 총 2,774 토큰, seed 202001–202010 고유); 조성 동일 셔플 3종(tRNA 73, pre-tRNA 536, dsDNA 29) 검증 통과.
 
@@ -312,7 +312,7 @@ PF11645.16 HMM(138 match states, GA 26.1)으로 `YP_009788421.1` 스캔:
 4. **삽입물–anticodon stem을 "splicing 역할"로 단정 금지**: 원문 스스로 "인접 위치도 비슷하게 쌍을 이뤄 stem 유지 선택일 수 있음", "31개 중 13개만 완전 쌍"이라고 적었다.
 5. **536-nt RNA의 AF3 예측 한계**: 전구체 pre-tRNA는 토큰은 작지만(661) 대형 RNA 접힘 신뢰도가 낮을 수 있어, 음성 결과를 "결합 없음"으로 해석하면 안 된다.
 6. **202003 anticodon 치환**은 GUU→UGU(34·35 2 nt; 조성 동일)으로 anticodon 특이성만 본다 — 전체 anticodon arm 서열 특이성은 아님.
-7. **202008 2OST 참조 DNA**는 2OST 원 결정의 staggered 29-mer를 blunt 29 bp로 단순화.
+7. **202008 2OST 참조 DNA**는 2OST 원 결정의 27 bp+2-nt 돌출 말단(Y/Z 29-nt 가닥, GC 62.1%)을 blunt 29 bp(GC 41.4%)로 단순화 — 결정구조 양성 대조가 아닌 이종 DNA 비교군.
 8. 본 보고서는 **AF3를 제출·실행하지 않았으며** 외부 push·DOI 발행·계정 로그인을 하지 않았다.
 
 ---

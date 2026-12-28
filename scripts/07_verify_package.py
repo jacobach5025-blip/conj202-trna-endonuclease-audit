@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:05 KST
-"""07_verify_package.py — verify the #202 local preprint package (v1.1.0 major revision).
+# 업데이트: 2026-12-28 23:15 KST
+"""07_verify_package.py — verify the #202 local preprint package (v1.2.0 correction revision).
 
 Checks (no network, read-only except an optional --out JSON report):
   * required files exist; 4 figures (PNG 300 dpi + PDF); 7 input JSONs
@@ -20,6 +20,7 @@ Exit code 0 if all checks pass, 1 otherwise.
 """
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -32,28 +33,91 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ202_UPDATE_TS") or "2026-12-28 22:05 KST"
+UPDATE_TS = os.environ.get("CONJ202_UPDATE_TS") or "2026-12-28 23:15 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # built from code points / concatenation so that the literal strings never occur in this package
 FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world" + chr(39) + "s first",
-             "\ubaa8\uc21c", "contra" + "diction"]
+             "\ubaa8\uc21c", "contra" + "diction", "unfold" + "ed", "stabili" + "sed"]
 
 REVISION_KEYWORDS = {
     "single_seed_caveat": ["\ub2e8\uc77c seed", "\uc2e4\uc9c8 n = 1"],
     "exploratory_descriptive": ["\ud0d0\uc0c9\uc801 \uae30\uc220\ud1b5\uacc4"],
-    "global_clash_flag": ["\uc804\uc5ed \ucda9\ub3cc \uc784\uacc4\uce58"],
-    "ranking_score_formula": ["0.8\u00b7ipTM + 0.2\u00b7pTM"],
+    "global_clash_flag": ["1.1 \u00c5", "100\uac1c \ucd08\uacfc"],
+    "ranking_score_check": ["6/35", "28/35"],
     "template_blocking": ["MSA", "\ud559\uc2b5 \uae30\uc5b5"],
+    "bridge_sensitivity": ["3.8 \u00c5 10/10", "3.2 \u00c5 6/10"],
+    "junction_correction": ["13 P"],
+    "heterologous_comparator": ["\uc774\uc885 DNA \ube44\uad50\uad70"],
+    "followup_pending": ["PENDING, NOT YET RUN"],
 }
 REVISION_KEYWORDS_EN = {
     "single_seed_caveat": ["Single-seed caveat", "effective n = 1 per condition"],
     "exploratory_descriptive": ["exploratory descriptive"],
-    "global_clash_flag": ["global clash flag"],
-    "ranking_score_formula": ["0.8\u00b7ipTM + 0.2\u00b7pTM"],
+    "global_clash_flag": ["1.1 \u00c5", "100 of its atoms clash"],
+    "ranking_score_check": ["6/35", "28/35"],
     "template_blocking": ["inference-time template blocking"],
+    "bridge_sensitivity": ["3.8 \u00c5 10/10", "3.2 \u00c5 6/10"],
+    "junction_correction": ["bottom 13 P"],
+    "heterologous_comparator": ["heterologous DNA comparator"],
+    "followup_pending": ["PENDING, NOT YET RUN"],
 }
+
+# ---- font resolution (v1.2.0: fallback directories; an empty font directory must NOT yield a false PASS)
+FONT_CANDIDATE_DIRS = [
+    os.environ.get("CONJ202_FONT_DIR", ""),
+    os.path.join(PKG, "assets", "fonts"),
+    os.path.join(ROOT, "reports", "assets", "fonts"),
+    "/usr/share/fonts/pickle-hwp",
+    "/usr/share/fonts/truetype/noto",
+    "/usr/share/fonts/opentype/noto",
+    os.path.expanduser("~/.fonts"),
+    os.path.expanduser("~/.local/share/fonts"),
+]
+FONT_FILES = {
+    "NotoSansKR": ["NotoSansKR-Regular.ttf", "NotoSansCJKkr-Regular.ttf"],
+    "NotoSansKR-Medium": ["NotoSansKR-Medium.ttf", "NotoSansKR-Regular.ttf", "NotoSansCJKkr-Regular.ttf"],
+    "NotoSansKR-Bold": ["NotoSansKR-Bold.ttf", "NotoSansKR-Medium.ttf", "NotoSansKR-Regular.ttf", "NotoSansCJKkr-Regular.ttf"],
+    "NotoSerifKR-Regular": ["NotoSerifKR-Regular.ttf", "NotoSerifCJKkr-Regular.ttf"],
+    "NotoSerifKR-SemiBold": ["NotoSerifKR-SemiBold.ttf", "NotoSerifKR-Bold.ttf", "NotoSerifKR-Regular.ttf", "NotoSerifCJKkr-Regular.ttf"],
+    "NotoSerifKR-Bold": ["NotoSerifKR-Bold.ttf", "NotoSerifKR-SemiBold.ttf", "NotoSerifKR-Regular.ttf", "NotoSerifCJKkr-Regular.ttf"],
+    "NotoSerifKR-Black": ["NotoSerifKR-Black.ttf", "NotoSerifKR-Bold.ttf", "NotoSerifKR-Regular.ttf", "NotoSerifCJKkr-Regular.ttf"],
+}
+FONT_FALLBACK_CHAIN = {
+    "NotoSansKR-Medium": ["NotoSansKR", "NotoSansKR-Bold"],
+    "NotoSansKR-Bold": ["NotoSansKR-Medium", "NotoSansKR"],
+    "NotoSerifKR-SemiBold": ["NotoSerifKR-Bold", "NotoSerifKR-Regular"],
+    "NotoSerifKR-Bold": ["NotoSerifKR-SemiBold", "NotoSerifKR-Regular"],
+    "NotoSerifKR-Black": ["NotoSerifKR-Bold", "NotoSerifKR-Regular"],
+}
+
+
+def resolve_fonts():
+    found = {}
+    for logical, candidates in FONT_FILES.items():
+        chosen = None
+        for cdir in FONT_CANDIDATE_DIRS:
+            if not cdir or not os.path.isdir(cdir):
+                continue
+            for fn in candidates:
+                p = os.path.join(cdir, fn)
+                if os.path.isfile(p) and os.path.getsize(p) > 0:
+                    chosen = p
+                    break
+            if chosen:
+                break
+        found[logical] = chosen
+    if not found.get("NotoSansKR") or not found.get("NotoSerifKR-Regular"):
+        raise RuntimeError("Korean fonts not found in any candidate directory")
+    for name, chain in FONT_FALLBACK_CHAIN.items():
+        if not found.get(name):
+            for c in chain:
+                if found.get(c):
+                    found[name] = found[c]
+                    break
+    return found
+
 
 REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
@@ -155,6 +219,40 @@ def main():
                and clash["n_models_min_dist_lt1_5"] == 19 and clash["total_sub2_pairs"] == 117
                and clash["total_sub15_pairs"] == 39 and rearr == ["dsdna29_native_mg", "dsdna29_shuffled_mg"]
                and len(D["input_checks"]) == 7 and inputs_ok)
+    # v1.2.0 derived checks (all recomputed in this version)
+    v120 = {}
+    try:
+        rc = D["ranking_score_check"]
+        v120["ranking_score_check"] = (rc["n_exact"], rc["n_match_2dp"], rc["n_mismatch"],
+                                       round(rc["mean_abs_residual"], 6), rc["max_abs_residual"],
+                                       rc["max_residual_model"])
+        jd = D["junction_definition"]
+        v120["junction_mg_top18_models"] = jd["mg_junction_top18_P_models"]
+        bs = D["mg_geometry"]["bridge_sensitivity_phosphate"]
+        v120["bridge_sensitivity"] = {k: bs[k]["models"] for k in ("<=3.8A", "<=3.5A", "<=3.2A", "<=3.0A")}
+        v120["atom_class_counts"] = D["clash_analysis"]["atom_class_counts"]
+        sv = D["shuffle_vs_native_cross_pairs"]
+        v120["shuffle_gt_native_base_contacts"] = (sv["noMg"]["base_contacts_lt4"]["b_gt_a"],
+                                                    sv["Mg"]["base_contacts_lt4"]["b_gt_a"])
+        v120["shuffle_gt_native_contacts_lt4"] = (sv["noMg"]["contacts_lt4"]["b_gt_a"],
+                                                  sv["Mg"]["contacts_lt4"]["b_gt_a"])
+        v120["shuffle_res108_lt4"] = D["residue_profiles"]["dsdna29_shuffled"]["contact_freq_lt4"][107]
+        v120["shuffle_res98_lt2"] = D["residue_profiles"]["dsdna29_shuffled"]["contact_freq_lt2"][97]
+        v120_ok = (v120["ranking_score_check"] == (6, 28, 7, 0.003143, 0.008, "dsdna29_native_mg_m4")
+                   and v120["junction_mg_top18_models"] == 10
+                   and v120["bridge_sensitivity"] == {"<=3.8A": 10, "<=3.5A": 9, "<=3.2A": 6, "<=3.0A": 1}
+                   and v120["atom_class_counts"] == {"phosphate": 81, "sugar": 15, "base": 21, "total": 117}
+                   and v120["shuffle_gt_native_base_contacts"] == (21, 0)
+                   and v120["shuffle_gt_native_contacts_lt4"] == (13, 15)
+                   and abs(v120["shuffle_res108_lt4"] - 0.6) < 1e-9
+                   and abs(v120["shuffle_res98_lt2"] - 0.2) < 1e-9)
+    except Exception as e:  # noqa
+        v120_ok = False
+        v120["error"] = repr(e)
+    report["checks"]["v1_2_0_derived"] = {**v120, "ok": bool(v120_ok)}
+    if not v120_ok:
+        report["ok"] = False
+
     report["checks"]["verified_numbers"] = {
         "n_models": n_models, "conditions": conds, "n_conditions": len(conds),
         "ma_template_rows_total": ma_rows, "n_template_dirs": n_tdirs, "all_useStructureTemplate_false": all_tf,
@@ -176,10 +274,33 @@ def main():
     margin_bad = []
     glyph_missing = {}
     fonts_needed = {}
-    for f in os.listdir(FONT_DIR):
-        if f.startswith("Noto") and f.endswith(".ttf") and "KR" in f:
-            cm = set(TTFont(os.path.join(FONT_DIR, f)).getBestCmap().keys())
-            fonts_needed[f[:-4]] = cm
+    fonts_resolved = {}
+    font_problems = []
+    try:
+        resolved = resolve_fonts()
+    except RuntimeError as e:
+        resolved = {}
+        font_problems.append(str(e))
+    for logical, path in resolved.items():
+        if not path:
+            font_problems.append(f"{logical}: unresolved")
+            continue
+        try:
+            ft = TTFont(path)
+            cm = set(ft.getBestCmap().keys())
+            fonts_needed[logical] = cm
+            # the PDF records the font file's own PostScript name (e.g. NotoSansKR-Regular), not the logical key
+            fonts_needed.setdefault(os.path.splitext(os.path.basename(path))[0], cm)
+            try:
+                ps_name = ft["name"].getDebugName(6)
+                if ps_name:
+                    fonts_needed.setdefault(ps_name, cm)
+            except Exception:  # noqa
+                pass
+            fonts_resolved[logical] = path
+        except Exception as e:  # noqa
+            font_problems.append(f"{logical}: {e!r}")
+    fonts_ok = (all(k in fonts_needed for k in FONT_FILES) and not font_problems)
     for i, page in enumerate(doc):
         t = page.get_text()
         full_text.append(t)
@@ -199,13 +320,40 @@ def main():
                     for ch in span["text"]:
                         if ch in "\n\r\t \u00a0":
                             continue
-                        if ord(ch) == 0 or ch == "\ufffd" or (cm is not None and ord(ch) not in cm):
+                        if cm is None:
+                            key = f"{fname}: NO CMAP (font not resolved)"
+                            glyph_missing[key] = glyph_missing.get(key, 0) + 1
+                        elif ord(ch) == 0 or ch == "\ufffd" or ord(ch) not in cm:
                             key = f"{fname}: U+{ord(ch):04X}"
                             glyph_missing[key] = glyph_missing.get(key, 0) + 1
     pdf_text = "\n".join(full_text)
     forbidden_hits = {s: pdf_text.count(s) for s in FORBIDDEN}
-    pdf_ok = (stamp_pages == pages and not margin_bad and not glyph_missing
-              and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text)
+    # ---- embedded figures must match the regenerated PNGs pixel-for-pixel
+    from PIL import Image as _PILImage
+    FIG_NAMES = ["fig1_factorial_iptm_pae", "fig2_mg_coordination", "fig3_clash_mismatch", "fig4_residue_plddt_contacts"]
+    png_hashes = {}
+    for nm in FIG_NAMES:
+        pim = _PILImage.open(os.path.join(PKG, "figures", nm + ".png")).convert("RGB")
+        png_hashes[nm] = {"pixel_sha256": hashlib.sha256(pim.tobytes()).hexdigest(), "size": list(pim.size)}
+    embedded = []
+    for pno in range(pages):
+        for im in doc[pno].get_images(full=True):
+            xref = im[0]
+            try:
+                info = doc.extract_image(xref)
+                pim = _PILImage.open(io.BytesIO(info["image"])).convert("RGB")
+                embedded.append({"page": pno + 1, "xref": xref, "size": list(pim.size),
+                                 "pixel_sha256": hashlib.sha256(pim.tobytes()).hexdigest()})
+            except Exception as e:  # noqa
+                embedded.append({"page": pno + 1, "xref": xref, "error": repr(e)})
+    fig_match = {}
+    for nm in FIG_NAMES:
+        hits = [e for e in embedded if e.get("pixel_sha256") == png_hashes[nm]["pixel_sha256"]]
+        fig_match[nm] = {"embedded_pages": [h["page"] for h in hits], "pixel_sha256": png_hashes[nm]["pixel_sha256"],
+                         "size": png_hashes[nm]["size"], "pixel_identical": len(hits) >= 1}
+    figs_pixel_ok = all(v["pixel_identical"] for v in fig_match.values())
+    pdf_ok = (stamp_pages == pages and not margin_bad and not glyph_missing and fonts_ok
+              and figs_pixel_ok and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text)
     rev_ko = {k: all(s in pdf_text for s in v) for k, v in REVISION_KEYWORDS.items()}
     report["checks"]["pdf"] = {
         "path": os.path.relpath(pdf_path, PKG), "pages": pages, "bytes": os.path.getsize(pdf_path),
@@ -213,6 +361,11 @@ def main():
         "stamp_string": STAMP,
         "margin_out_of_bounds_blocks": len(margin_bad), "margin_examples": margin_bad[:5],
         "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
+        "fonts_found": len(fonts_resolved), "fonts_required": len(FONT_FILES),
+        "fonts_resolved": {k: os.path.relpath(v, ROOT) if os.path.abspath(v).startswith(os.path.abspath(ROOT)) else v
+                           for k, v in fonts_resolved.items()},
+        "font_problems": font_problems, "fonts_ok": bool(fonts_ok),
+        "embedded_figures": {"embedded_count": len(embedded), "matches": fig_match, "ok": bool(figs_pixel_ok)},
         "revision_keywords_ko": rev_ko,
         "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok and all(rev_ko.values()))}
     if not pdf_ok:
@@ -229,7 +382,8 @@ def main():
         if rel != "scripts/07_verify_package.py":
             all_text_for_secret.append(t)
         fh = {s: t.count(s) for s in FORBIDDEN}
-        must_stamp = rel in ("README.md", "MANUSCRIPT.md")
+        must_stamp = rel in ("README.md", "MANUSCRIPT.md", "NOTICE.md", "CITATION.cff", "scripts/README.md",
+                             "inputs/README_inputs.md", "docs/phase1-audit-2026-12-28.md")
         text_report[rel] = {"forbidden": fh, "has_stamp": STAMP in t, "stamp_required": must_stamp,
                             "forbidden_ok": all(v == 0 for v in fh.values()),
                             "stamp_ok": (STAMP in t) if must_stamp else True}
@@ -238,14 +392,14 @@ def main():
     if not text_ok:
         report["ok"] = False
 
-    # ---------- v1.1.0 revision wording (English manuscript + CITATION)
+    # ---------- v1.2.0 revision wording (English manuscript + CITATION)
     ms = open(os.path.join(PKG, "MANUSCRIPT.md"), errors="replace").read()
     rev_en = {k: all(s in ms for s in v) for k, v in REVISION_KEYWORDS_EN.items()}
     cit = open(os.path.join(PKG, "CITATION.cff"), errors="replace").read()
-    rev_ok = all(rev_en.values()) and ("version: \"1.1.0\"" in cit) and ("1.1.0" in ms)
-    report["checks"]["revision_v1_1_0"] = {"manuscript_keywords_en": rev_en,
-                                           "citation_version_1_1_0": "version: \"1.1.0\"" in cit,
-                                           "ok": bool(rev_ok)}
+    cit_ver = ("version: \"1.2.0\"" in cit)
+    rev_ok = all(rev_en.values()) and cit_ver and ("1.2.0" in ms) and all(rev_ko.values())
+    report["checks"]["revision_v1_2_0"] = {"manuscript_keywords_en": rev_en, "citation_version_1_2_0": cit_ver,
+                                           "pdf_keywords_ko": rev_ko, "ok": bool(rev_ok)}
     if not rev_ok:
         report["ok"] = False
 
@@ -319,6 +473,7 @@ def main():
     p = report["checks"]["pdf"]
     print(f"\nPDF: pages={p['pages']} bytes={p['bytes']} sha256={p['sha256']}")
     print(f"     stamp {p['update_stamp_pages']} | margin violations {p['margin_out_of_bounds_blocks']} | glyph missing {len(p['glyph_missing'])} | forbidden {p['forbidden_hits']}")
+    print(f"     fonts {p['fonts_found']}/{p['fonts_required']} ok={p['fonts_ok']} | embedded figures pixel-identical={p['embedded_figures']['ok']} ({p['embedded_figures']['embedded_count']} images)")
     j = report["checks"]["verified_numbers"]
     print(f"JSON: models={j['n_models']} conditions={j['n_conditions']} ma_template={j['ma_template_rows_total']} "
           f"template_dirs={j['n_template_dirs']} has_clash0={j['has_clash_zero_models']}/35 "

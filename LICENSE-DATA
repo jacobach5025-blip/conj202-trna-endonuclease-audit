@@ -46,7 +46,7 @@ terms and are not relicensed here.
 Suggested attribution:
   Gilboda (@gilboda1), Ph.D. "Independent computational audit of Claude
   Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition,
-  35-model AlphaFold 3 template-free test of mature tRNA-73 and pre-tRNA-536
+  35-model AlphaFold 3 inference-time template-blocking test of mature tRNA-73 and pre-tRNA-536
   (RNA) versus 29-bp dsDNA native / shuffled / +/- Mg2+ / 2OST-reference."
   Version 1.0.0 (published), 2026-12-28 (업데이트: 2026-12-28 13:42 KST).
   GitHub Release v1.0.0 (https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0);

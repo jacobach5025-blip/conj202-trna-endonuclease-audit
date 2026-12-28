@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 13:25 KST
+# 업데이트: 2026-12-28 23:15 KST
 """04_make_fig3_clash.py — Figure 3: AF3 has_clash = 0.0 versus sub-2.0 A heavy-atom overlaps.
 
 Recomputed over all 35 models (protein-heavy-atom x nucleic-acid-heavy-atom distances).
@@ -155,9 +155,13 @@ for r in ROWS:
     for p in r["sub2_pairs"]:
         key = f"{p['protein_aa']}{p['protein_res']}"
         res_count[key][r["condition"]] += 1
-        atom_kind["phosphate (OP1/OP2/P)" if p["na_atom"] in ("P", "OP1", "OP2", "OP3")
-                  else ("sugar (O2'/O3'/C7...)" if ("'" in p["na_atom"] or p["na_atom"].startswith("C") and p["na_atom"] in ("C7", "C5'", "C3'"))
-                        else "nucleobase")] += 1
+        # v1.2.0 fix: thymine C7 methyl is a nucleobase atom (9 pairs), NOT a sugar atom.
+        if p["na_atom"] in ("P", "OP1", "OP2", "OP3"):
+            atom_kind["phosphate (P/OP1/OP2/OP3)"] += 1
+        elif "'" in p["na_atom"]:
+            atom_kind["sugar (primed atoms)"] += 1
+        else:
+            atom_kind["nucleobase (incl. thymine C7 methyl)"] += 1
 top_res = sorted(res_count, key=lambda k: sum(res_count[k].values()), reverse=True)[:11]
 y = np.arange(len(top_res))
 left = np.zeros(len(top_res))
@@ -178,6 +182,9 @@ ax.grid(axis="x", alpha=0.16)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 ax.legend(fontsize=5.4, frameon=False, loc="lower right", ncol=2)
+assert sum(atom_kind.values()) == 117, atom_kind
+assert atom_kind["phosphate (P/OP1/OP2/OP3)"] == 81 and atom_kind["sugar (primed atoms)"] == 15 \
+    and atom_kind["nucleobase (incl. thymine C7 methyl)"] == 21, atom_kind
 ATOM_KIND_STR = f"pair atom classes (all {sum(atom_kind.values())}):  " + " · ".join(f"{k} {v}" for k, v in atom_kind.items())
 
 fig.suptitle("AF3 #202 — has_clash = 0.0 in all 35 models versus sub-2.0 Å heavy-atom overlaps (recomputed from mmCIF coordinates)",

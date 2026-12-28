@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 13:25 KST
+# 업데이트: 2026-12-28 23:15 KST
 """05_make_fig4_residues.py — Figure 4: residue-level pLDDT and nucleic-acid contact profiles.
 
 Per-residue protein-A profiles (residues 1-125), averaged over the 5 models of each condition.

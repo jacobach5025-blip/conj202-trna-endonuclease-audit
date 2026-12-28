@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 13:25 KST
+# 업데이트: 2026-12-28 23:15 KST
 """03_make_fig2_mg.py — Figure 2: Mg2+ coordination geometry in the two Mg2+ conditions.
 
   N+Mg dsdna29_native_mg    native 29 bp dsDNA + Mg2+    seed 202010 (5 models)
@@ -91,12 +91,12 @@ ax.axhline(3.23, color="#B08A3C", ls=":", lw=0.9)
 ax.text(-0.45, 3.92, "lines: 2OST Ca–Y18 OP1 2.40 (dotted grey) · D36 OD1–OP1 2.90 (dashed) · Q49 OE1–OP1 3.23 (dotted gold)",
         fontsize=5.9, color="#555555", ha="left", va="top")
 ax.set_xticks([0, 1])
-ax.set_xticklabels(["native + Mg²⁺\nbound: D16 OP1/OP2 (top 14 · tRNA 33)",
-                    "shuffled + Mg²⁺\nbound: D8 OP1 (top 22 · tRNA 41)"], fontsize=7.0)
+ax.set_xticklabels(["native + Mg²⁺\nnearest D16 P (top 14 · tRNA 33)",
+                    "shuffled + Mg²⁺\nnearest D8 P (top 22 · tRNA 41)"], fontsize=7.0)
 ax.set_xlim(-0.5, 1.5)
 ax.set_ylim(2.2, 4.0)
 ax.set_ylabel("Mg²⁺ → nearest DNA phosphate (Å)", fontsize=8.2)
-ax.set_title("B  Mg²⁺–phosphate bridge forms 5/5 in both, at different registers",
+ax.set_title("B  Mg²⁺–nearest DNA phosphate, 5/5 in both, at different registers",
              loc="left", fontweight="bold", fontsize=9.2)
 ax.grid(axis="y", alpha=0.16)
 for s in ("top", "right"):
@@ -119,7 +119,7 @@ ax.set_xlim(1.95, 2.60)
 ax.set_ylim(2.20, 3.80)
 ax.set_xlabel("Mg²⁺ → nearest protein heavy atom (Å)", fontsize=8.2)
 ax.set_ylabel("Mg²⁺ → nearest DNA phosphate (Å)", fontsize=8.2)
-ax.set_title("C  The metal–phosphate bridge is formed in 10/10 Mg²⁺ models",
+ax.set_title("C  Bridge criterion (≤2.6 Å protein, ≤3.8 Å phosphate) met in 10/10 Mg²⁺ models",
              loc="left", fontweight="bold", fontsize=9.2)
 ax.grid(alpha=0.16)
 for s in ("top", "right"):
@@ -141,7 +141,7 @@ ax.text(0.0, 0.20, "tRNA", ha="right", va="center", fontsize=5.6, color="#6B7A8C
 ax.text(14.2, 0.88, "anticodon 15–17\n(GTT = tRNA 34–36)", ha="right", va="bottom", fontsize=6.2,
         color="#8A6A2C", fontweight="bold")
 ax.plot([17.5, 17.5], [-0.75, 1.32], color="#B03A2E", ls="--", lw=1.4, zorder=4)
-ax.text(18.0, 1.58, "cut junction 17|18 = tRNA 36|37\n2OST Ca²⁺ binds the Y18 OP1 phosphate",
+ax.text(18.0, 1.58, "cut junction 17|18 = tRNA 36|37\n2OST Ca²⁺ site: Y18 OP1 phosphate",
         fontsize=6.2, color="#B03A2E", va="top", ha="left")
 # native marker at top 14 (paired bottom 16)
 ax.annotate("", xy=(14.5, 0.33), xytext=(14.5, -0.20),
@@ -164,12 +164,13 @@ ax.set_title("D  29 bp duplex register: where the catalytic pocket sits (top 1�
 
 fig.suptitle("AF3 #202 — Mg²⁺ coordination geometry in 10 models (native vs shuffled 29 bp dsDNA, + Mg²⁺; part of the 7-condition, 35-model set)",
              fontsize=9.8, fontweight="bold", y=0.985)
-fig.text(0.5, 0.032,
+fig.text(0.5, 0.025,
          "2OST reference (Ca²⁺, chain A, PDB 2OST): Ca–D36 OD2 2.27 Å, Ca–Q49 OE1 2.26 Å, Ca–V50 O 2.27 Å, "
          "Ca–Y18 OP1 2.40 Å, D36 OD1–OP1 2.90 Å, Q49 OE1–OP1 3.23 Å, K51 NZ–P 6.65 Å.\n"
-         "In both Mg²⁺ conditions the AF3 metal bridges D22/Q35/V36 O to a DNA phosphate, but not at the modelled "
-         "36|37 junction. Source: data/verified_numbers.json (mg_geometry, ranges_means).",
-         ha="center", va="center", fontsize=5.9, color="#555555", linespacing=1.35)
+         "In both Mg²⁺ conditions AF3 Mg²⁺ sits ≤2.2 Å from D22/Q35/V36 O and ≤3.56 Å from a DNA phosphate, not at the modelled 36|37 junction. "
+         "Phosphate-side threshold sensitivity (protein ≤2.6 Å fixed): ≤3.8 Å 10/10 · ≤3.5 Å 9/10 · ≤3.2 Å 6/10 · ≤3.0 Å 1/10.\n"
+         "Source: data/verified_numbers.json (mg_geometry, ranges_means).",
+         ha="center", va="center", fontsize=5.5, color="#555555", linespacing=1.3)
 fig.tight_layout(rect=[0, 0.06, 1, 0.955])
 out = os.path.join(FIG, "fig2_mg_coordination")
 fig.savefig(out + ".png", dpi=300)

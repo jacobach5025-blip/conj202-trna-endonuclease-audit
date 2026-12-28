@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 13:25 KST
+# 업데이트: 2026-12-28 23:15 KST
 """01_analyze_af3_35models.py — Claude Conjecture #202 (phage tRNA-insert PD-(D/E)XK nuclease)
 
 Recomputes every AF3 metric for the seven completed complex jobs (7 conditions x 5 models
@@ -42,7 +42,7 @@ PKG = os.path.dirname(HERE)
 DATA = os.path.join(PKG, "data")
 os.makedirs(DATA, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ202_UPDATE_TS", "2026-12-28 13:25 KST")
+UPDATE_TS = os.environ.get("CONJ202_UPDATE_TS", "2026-12-28 23:15 KST")
 
 PROTEIN = ("MLAFLEQGYNVLTPYGDCERYDFVADIKGNLVRIQVKTSKLARRGNGFNFSMRSSNRQNGAILHHRYTKEE"
            "IDFFATYYQDKCYLVPVEECGAEKTLRLDPPENGQRYSMAEDYELEVMLKRYYG")
@@ -414,12 +414,14 @@ def analyze_model(af3_root, cond, m):
     res_ids = list(range(1, 126))
     prof_plddt = []
     prof_mindist = []
+    prof_mindist_raw = []
     res_min = {}
     for r in res_ids:
         ia = [i for i, a in enumerate(A) if a["res"] == r]
         prof_plddt.append(round(float(np.mean([A[i]["plddt"] for i in ia])), 2))
         v = float(D[ia].min())
         prof_mindist.append(round(v, 2))
+        prof_mindist_raw.append(v)
         res_min[r] = v
     contact_res = sorted(r for r, v in res_min.items() if v < 4.0)
     n_contact_res = len(contact_res)
@@ -500,20 +502,33 @@ def analyze_model(af3_root, cond, m):
     triad_phos = min([cat_geom[cat_names[r]]["phosphate_min"] for r in CAT])
     triad_phos_entry = min([cat_geom[cat_names[r]] for r in CAT], key=lambda x: x["phosphate_min"])
 
-    # distance from catalytic triad (D22/Q35/K37) to the modelled 36/37 junction phosphate:
-    # top pos 18 P (5' phosphate of nucleotide 18) and bottom pos 12 P (pairs top 18)
+    # distance from catalytic triad (D22/Q35/K37) to the modelled 36/37 junction phosphate.
+    # The 36/37 step is the phosphodiester between top 17 and top 18 (top p = tRNA p+19).
+    # Each nucleotide's P is its 5'-phosphate: on the top strand that is top 18 P; on the
+    # antiparallel bottom strand (bottom q pairs top 30-q) the SAME step is bottom 13 P
+    # (bottom 13 pairs top 17; its 5'-phosphate links bottom 13 to bottom 12 = pairs top 18).
+    # v1.2.0 correction: earlier builds used bottom 12 P (the bottom 12|11 step, pairing
+    # top 18|19), one nucleotide off in 5'-phosphate orientation.
     junction = None
     if c["kind"] != "RNA":
-        jp_atoms = [a for a in NA_atoms if a["atom"] == "P" and (
-            (a["chain"] == top_ch and int(a["res"]) == 18) or (a["chain"] == bot_ch and int(a["res"]) == 12))]
+        jp_cand_atoms = {
+            "top18_P": [a for a in NA_atoms if a["atom"] == "P" and a["chain"] == top_ch and int(a["res"]) == 18],
+            "bottom13_P": [a for a in NA_atoms if a["atom"] == "P" and a["chain"] == bot_ch and int(a["res"]) == 13],
+        }
+        jp_atoms = jp_cand_atoms["top18_P"] + jp_cand_atoms["bottom13_P"]
         Xj = coords(jp_atoms)
-        Dj = dmat(coords([A[i] for i in range(len(A)) if A[i]["res"] in CAT]), Xj)
+        Xtri = coords([A[i] for i in range(len(A)) if A[i]["res"] in CAT])
+        Dj = dmat(Xtri, Xj)
         kj = np.unravel_index(int(Dj.argmin()), Dj.shape)
         cat_for_j = [A[i] for i in range(len(A)) if A[i]["res"] in CAT][kj[0]]
         jj = jp_atoms[kj[1]]
+        cand_d = {k: round(float(dmat(Xtri, coords(v)).min()), 2) for k, v in jp_cand_atoms.items()}
+        min_candidate = "top18_P" if (jj["chain"] == top_ch and int(jj["res"]) == 18) else "bottom13_P"
         junction = dict(cat_triad_to_junction_phosphate=round(float(Dj.min()), 2),
                         protein_res=int(cat_for_j["res"]), protein_atom=cat_for_j["atom"],
-                        junction_chain=jj["chain"], junction_res=int(jj["res"]), junction_atom=jj["atom"])
+                        junction_chain=jj["chain"], junction_res=int(jj["res"]), junction_atom=jj["atom"],
+                        junction_min_candidate=min_candidate,
+                        junction_candidate_distances=cand_d)
 
     # ---- Mg geometry
     mg_info = None
@@ -568,20 +583,38 @@ def analyze_model(af3_root, cond, m):
         d_dna_base = round(float(db[kb]), 2)
 
         phos_pos = nt_positions(pbest["chain"], pbest["res"])
-        # distance to junction phosphate
+        # distance to junction phosphate (top 18 P and bottom 13 P; see junction comment above)
         mg_junction = None
         if junction is not None:
-            jp_atoms = [a for a in NA_atoms if a["atom"] == "P" and (
-                (a["chain"] == top_ch and int(a["res"]) == 18) or (a["chain"] == bot_ch and int(a["res"]) == 12))]
+            jp_cand_atoms_mg = {
+                "top18_P": [a for a in NA_atoms if a["atom"] == "P" and a["chain"] == top_ch and int(a["res"]) == 18],
+                "bottom13_P": [a for a in NA_atoms if a["atom"] == "P" and a["chain"] == bot_ch and int(a["res"]) == 13],
+            }
+            jp_atoms = jp_cand_atoms_mg["top18_P"] + jp_cand_atoms_mg["bottom13_P"]
             Xj = coords(jp_atoms)
             djj = np.sqrt(((Xj - M) ** 2).sum(1))
             kj = int(djj.argmin())
+            mg_cand_d = {k: round(float(np.sqrt(((coords(v) - M) ** 2).sum(1)).min()), 2)
+                         for k, v in jp_cand_atoms_mg.items()}
             mg_junction = dict(mg_to_junction_phosphate=round(float(djj[kj]), 2),
-                               chain=jp_atoms[kj]["chain"], res=int(jp_atoms[kj]["res"]))
-        # bridge definition: Mg within 2.6 A of a catalytic-triad/36-O protein atom AND
-        # within 3.8 A of a DNA phosphate (2OST Ca-O distances are 2.26-2.40 A)
-        cat_shell = [x for x in shell if (x["res"] in CAT) or (x["res"] == 36 and x["atom"] == "O")]
-        bridge = bool(len(cat_shell) >= 1 and d_dna_phos <= 3.8)
+                               chain=jp_atoms[kj]["chain"], res=int(jp_atoms[kj]["res"]),
+                               min_candidate=("top18_P" if (jp_atoms[kj]["chain"] == top_ch and int(jp_atoms[kj]["res"]) == 18) else "bottom13_P"),
+                               candidate_distances=mg_cand_d)
+        # bridge definition (v1.2.0 fix): Mg <= 2.6 A from a D22/Q35/K37 atom or the V36 O atom
+        # AND <= 3.8 A from a DNA phosphate (2OST Ca-O distances are 2.26-2.40 A).  Earlier code
+        # inherited the 3.0 A coordination-shell cutoff on the protein side while the text
+        # stated 2.6 A; the protein side is now evaluated directly at <= 2.6 A.
+        triad_v36_d = []
+        for a in A:
+            if a["res"] in CAT or (a["res"] == 36 and a["atom"] == "O"):
+                dd = float(np.sqrt(((coords([a]) - M) ** 2).sum()))
+                triad_v36_d.append(dict(res=int(a["res"]), atom=a["atom"], dist=round(dd, 3)))
+        triad_v36_d.sort(key=lambda x: x["dist"])
+        d_min_triad_v36 = triad_v36_d[0]["dist"]
+        prot_shell_2p6 = [x for x in triad_v36_d if x["dist"] <= 2.6]
+        bridge = bool(len(prot_shell_2p6) >= 1 and d_dna_phos <= 3.8)
+        bridge_by_phos_threshold = {f"{thr:.1f}": bool(len(prot_shell_2p6) >= 1 and d_dna_phos <= thr)
+                                    for thr in (3.8, 3.5, 3.2, 3.0)}
         mg_info = dict(
             mg_plddt=round(float(mg["plddt"]), 2),
             mg_chain=c["mg"],
@@ -597,7 +630,12 @@ def analyze_model(af3_root, cond, m):
             DNA_any_nt=dict(chain=anybest["chain"], res=int(anybest["res"]), comp=anybest["comp"], atom=anybest["atom"]),
             d_DNA_base=d_dna_base,
             DNA_base_nt=dict(chain=bestb["chain"], res=int(bestb["res"]), comp=bestb["comp"], atom=bestb["atom"]),
-            catalytic_shell_residues=[x["res"] for x in cat_shell],
+            catalytic_shell_residues=sorted(set(x["res"] for x in triad_v36_d if x["dist"] <= 2.6)),
+            d_min_triad_V36O=round(float(d_min_triad_v36), 2),
+            triad_V36O_atoms_le_2p6A=prot_shell_2p6,
+            bridge_protein_threshold_A=2.6,
+            bridge_phosphate_threshold_A=3.8,
+            bridge_by_phos_threshold=bridge_by_phos_threshold,
             mg_junction=mg_junction,
             bridge=bridge,
         )
@@ -652,7 +690,7 @@ def analyze_model(af3_root, cond, m):
         mg=mg_info,
         token_counts_n=sum(token_counts.values()),
     )
-    prof = dict(plddt=prof_plddt, min_dist_na=prof_mindist)
+    prof = dict(plddt=prof_plddt, min_dist_na=prof_mindist, min_dist_na_raw=prof_mindist_raw)
     return row, prof
 
 
@@ -809,13 +847,14 @@ def main():
             ma_rows[f"{cond}_m{m}"] = sum(1 for l in open(p).read().splitlines() if "_ma_template" in l)
     assert len(template_dirs) == 0 and sum(ma_rows.values()) == 0 and len(cif_files) == 35
 
-    rows, profiles = [], {cond: {"plddt": [], "min_dist_na": []} for cond in ORDER}
+    rows, profiles = [], {cond: {"plddt": [], "min_dist_na": [], "min_dist_na_raw": []} for cond in ORDER}
     for cond in ORDER:
         for m in range(5):
             row, prof = analyze_model(af3_root, cond, m)
             rows.append(row)
             profiles[cond]["plddt"].append(prof["plddt"])
             profiles[cond]["min_dist_na"].append(prof["min_dist_na"])
+            profiles[cond]["min_dist_na_raw"].append(prof["min_dist_na_raw"])
     assert len(rows) == 35
 
     # chain rearrangement summary
@@ -836,13 +875,17 @@ def main():
     for cond in ORDER:
         P = np.array(profiles[cond]["plddt"])
         Dp = np.array(profiles[cond]["min_dist_na"])
+        Dp_raw = np.array(profiles[cond]["min_dist_na_raw"])
+        # v1.2.0 fix: contact frequencies compare UNROUNDED per-residue distances with the
+        # thresholds (v1.1.0 thresholded the 2-decimal rounded minima, which misclassified
+        # e.g. shuffled res108 3.9975 A as 4.00 and res98 1.9967 A as 2.00).
         res_profiles[cond] = dict(
             plddt_mean=[round(float(x), 2) for x in P.mean(0)],
             plddt_min=[round(float(x), 2) for x in P.min(0)],
             plddt_max=[round(float(x), 2) for x in P.max(0)],
             min_dist_na_mean=[round(float(x), 2) for x in Dp.mean(0)],
-            contact_freq_lt4=[round(float(x), 2) for x in (Dp < 4.0).mean(0)],
-            contact_freq_lt2=[round(float(x), 2) for x in (Dp < 2.0).mean(0)],
+            contact_freq_lt4=[round(float(x), 2) for x in (Dp_raw < 4.0).mean(0)],
+            contact_freq_lt2=[round(float(x), 2) for x in (Dp_raw < 2.0).mean(0)],
         )
 
     # comparisons
@@ -866,6 +909,53 @@ def main():
         "shuffled_noMg_vs_Mg": compare(rows, "dsdna29_shuffled", "dsdna29_shuffled_mg", compare_metrics),
         "native_noMg_vs_shuffled_Mg": compare(rows, "dsdna29_native", "dsdna29_shuffled_mg", compare_metrics),
     }
+    # ---- ranking_score reproduction check (v1.2.0: exact counts replace "35/35 to rounding")
+    rs_rows = []
+    for r in rows:
+        calc = 0.8 * r["iptm"] + 0.2 * r["ptm"] + 0.5 * r["fraction_disordered"] - 100.0 * r["has_clash"]
+        stored = r["ranking_score"]
+        rs_rows.append(dict(condition=r["condition"], short=r["short"], model=r["model"],
+                            calc=round(calc, 6), stored=stored, residual=round(calc - stored, 6),
+                            exact_match=bool(round(calc, 6) == round(stored, 6)),
+                            match_2dp=bool(round(calc, 2) == round(stored, 2))))
+    rs_resid = [abs(x["residual"]) for x in rs_rows]
+    rs_imax = int(np.argmax(rs_resid))
+    ranking_score_check = dict(
+        formula="0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered - 100*has_clash",
+        note="calc uses the stored 2-decimal ipTM/pTM values; exact = equal at 6 decimals; "
+             "2dp = equal after rounding to 2 decimals; residuals are explained by 2-decimal input/output rounding "
+             "(up to 0.005 from rounded ipTM/pTM alone)",
+        n_models=len(rs_rows), n_exact=sum(1 for x in rs_rows if x["exact_match"]),
+        n_match_2dp=sum(1 for x in rs_rows if x["match_2dp"]),
+        n_mismatch=sum(1 for x in rs_rows if not x["match_2dp"]),
+        mean_abs_residual=round(float(np.mean(rs_resid)), 6),
+        max_abs_residual=round(float(rs_resid[rs_imax]), 6),
+        max_residual_model=f"{rs_rows[rs_imax]['condition']}_m{rs_rows[rs_imax]['model']}",
+        max_residual_calc=rs_rows[rs_imax]["calc"], max_residual_stored=rs_rows[rs_imax]["stored"],
+        mismatches=[x for x in rs_rows if not x["match_2dp"]],
+        per_model=rs_rows,
+    )
+
+    # ---- shuffle-vs-native cross-pair tallies for both Mg states (v1.2.0; F2)
+    def cross_tally(a, b, key):
+        va = [r[key] for r in rows if r["condition"] == a]
+        vb = [r[key] for r in rows if r["condition"] == b]
+        b_gt_a = int(sum(1 for x in vb for y in va if x > y))
+        a_gt_b = int(sum(1 for x in va for y in vb if x > y))
+        return dict(b_gt_a=b_gt_a, a_gt_b=a_gt_b, ties=25 - b_gt_a - a_gt_b, of=25)
+    pair_metrics = ["iptm", "ptm", "ranking_score", "pair_iptm_A_NA_mean", "plddt_A_all", "plddt_A_CA",
+                    "plddt_NA", "pae_min_A_to_NA", "pae_median_A_to_NA", "contacts_lt4", "contacts_lt2",
+                    "base_contacts_lt4", "min_atom_dist", "catalytic_triad_min_DNA"]
+    shuffle_vs_native_cross_pairs = dict(
+        note="a = native condition, b = shuffled condition; b_gt_a = number of the 25 cross pairs "
+             "(5 shuffled models x 5 native models) in which the shuffled value exceeds the native value "
+             "(for PAE lower is the better direction); ties are counted separately. noMg: a=dsdna29_native, "
+             "b=dsdna29_shuffled; Mg: a=dsdna29_native_mg, b=dsdna29_shuffled_mg",
+        metrics=pair_metrics,
+        noMg={k: cross_tally("dsdna29_native", "dsdna29_shuffled", k) for k in pair_metrics},
+        Mg={k: cross_tally("dsdna29_native_mg", "dsdna29_shuffled_mg", k) for k in pair_metrics},
+    )
+
     # Mg geometry comparison native_mg vs shuffled_mg
     mgcmp = {}
     for k, fn in [
@@ -919,6 +1009,64 @@ def main():
         ) for cond in ORDER},
         definition="heavy-atom protein-NA atom pairs within 2.0 A (AF3 summary has_clash is 0.0 for all 35 models)",
     )
+    # ---- atom-class counts of the 117 sub-2.0 A pairs (v1.2.0 fix: thymine C7 methyl is a base atom, not sugar)
+    atom_class_counts = {"phosphate": 0, "sugar": 0, "base": 0}
+    for r in rows:
+        for p in r["sub2_pairs"]:
+            a = p["na_atom"]
+            if a in PHOSPHATE:
+                atom_class_counts["phosphate"] += 1
+            elif "'" in a:
+                atom_class_counts["sugar"] += 1
+            else:
+                atom_class_counts["base"] += 1
+    atom_class_counts["total"] = sum(v for k, v in atom_class_counts.items() if k != "total")
+    assert atom_class_counts["total"] == 117, atom_class_counts
+    clash["atom_class_counts"] = atom_class_counts
+    clash["atom_class_rule"] = {
+        "phosphate": "P, OP1, OP2, OP3",
+        "sugar": "atoms with a prime mark (O2', O3', ...); thymine C7 methyl is NOT sugar",
+        "base": "all other nucleobase atoms, including thymine C7 methyl",
+        "v1.2.0_fix": "9 thymine C7-methyl pairs reclassified sugar -> base (sugar 24 -> 15; base 12 -> 21; phosphate 81 unchanged)",
+    }
+
+    # ---- Mg bridge phosphate-side threshold sensitivity (protein side <= 2.6 A fixed)
+    bridge_sens = {}
+    for thr in (3.8, 3.5, 3.2, 3.0):
+        hits = []
+        for r in rows:
+            if r["mg"] and r["mg"]["d_min_triad_V36O"] <= 2.6 and r["mg"]["d_DNA_phosphate"] <= thr:
+                hits.append(f"{r['condition']}_m{r['model']}")
+        bridge_sens[f"<={thr:.1f}A"] = dict(models=int(len(hits)), of=10, which=hits)
+    assert bridge_sens["<=3.8A"]["models"] == 10 and bridge_sens["<=3.5A"]["models"] == 9 \
+        and bridge_sens["<=3.2A"]["models"] == 6 and bridge_sens["<=3.0A"]["models"] == 1, bridge_sens
+
+    # ---- junction phosphate candidate check (v1.2.0: bottom 13 P replaces bottom 12 P)
+    dna_j = {}
+    mg_j = {}
+    for cond in ORDER:
+        if CONDITIONS[cond]["kind"] == "RNA":
+            continue
+        rr = [r for r in rows if r["condition"] == cond]
+        dna_j[cond] = [r["junction"]["junction_min_candidate"] for r in rr]
+        if CONDITIONS[cond]["mg"]:
+            mg_j[cond] = [r["mg"]["mg_junction"]["min_candidate"] for r in rr]
+    n_mg_top18 = sum(1 for cond, v in mg_j.items() for x in v if x == "top18_P")
+    junction_definition = dict(
+        rule="36/37 junction = phosphodiester step top 17|18 (top p = tRNA p+19). Each nucleotide's P is its "
+             "5'-phosphate: top 18 P is the top-strand phosphate of that step; on the antiparallel bottom strand "
+             "(bottom q pairs top 30-q) the same step is bottom 13 P (bottom 13 pairs top 17; its 5'-phosphate "
+             "links bottom 13 to bottom 12, which pairs top 18).",
+        candidates=["top 18 P", "bottom 13 P"],
+        previous_v1_1_0_definition="top 18 P or bottom 12 P; bottom 12 P is the bottom 12|11 step (pairing top 18|19), "
+                                   "one nucleotide off in 5'-phosphate orientation",
+        dna_junction_min_candidate_by_condition=dna_j,
+        mg_junction_min_candidate_by_condition=mg_j,
+        mg_junction_top18_P_models=n_mg_top18,
+        mg_junction_models_total=10,
+        numeric_effect="the minimum stays on top 18 P in 25/25 DNA models (10/10 Mg2+ models); reported "
+                       "junction distances are unchanged, but the candidate set is now correct",
+    )
 
     # ---- phase1 reference block (copied snapshots)
     p1_dir = os.path.join(DATA, "phase1")
@@ -932,7 +1080,7 @@ def main():
     verified = dict(
         update=UPDATE_TS,
         package="conj202-trna-endonuclease-audit",
-        version="1.0.0",
+        version="1.2.0",
         conjecture=dict(id="202", version=3, status="conjecture (Open)",
                         title="Some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme",
                         url="https://conjectures.claude.com/genome-gazing/202",
@@ -973,9 +1121,19 @@ def main():
             reference_2OST=dict(Ca_to_D36_OD2=2.27, Ca_to_Q49_OE1=2.26, Ca_to_V50_O=2.27,
                                 Ca_to_Y18_OP1=2.40, D36_OD1_to_Y18_OP1=2.90, Q49_OE1_to_Y18_OP1=3.23,
                                 K51_NZ_to_Y18_P=6.65, D8_OD1_to_Y18_P=8.31),
+            bridge_definition=dict(protein_side="<= 2.6 A from any D22/Q35/K37 atom or the V36 O atom",
+                                   phosphate_side="<= 3.8 A from any DNA phosphate atom (P/OP1/OP2/OP3)",
+                                   note="v1.2.0 fix: earlier code applied the 3.0 A coordination-shell cutoff on the "
+                                        "protein side although the text stated 2.6 A; all 10 Mg2+ models have their "
+                                        "nearest D22/Q35/K37/V36-O atom at 2.11-2.20 A, so the 2.6 A definition is "
+                                        "satisfied 10/10 and the bridge count is unchanged"),
+            bridge_sensitivity_phosphate=bridge_sens,
             native_mg_vs_shuffled_mg=mgcmp,
             per_model={f"{r['condition']}_m{r['model']}": r["mg"] for r in rows if r["mg"]},
         ),
+        junction_definition=junction_definition,
+        ranking_score_check=ranking_score_check,
+        shuffle_vs_native_cross_pairs=shuffle_vs_native_cross_pairs,
         clash_analysis=clash,
         residue_profiles=res_profiles,
         phase1=phase1,

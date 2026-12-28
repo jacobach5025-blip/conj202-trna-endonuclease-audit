@@ -1,7 +1,7 @@
 {
- "update": "2026-12-28 13:25 KST",
+ "update": "2026-12-28 23:15 KST",
  "package": "conj202-trna-endonuclease-audit",
- "version": "1.0.0",
+ "version": "1.2.0",
  "conjecture": {
   "id": "202",
   "version": 3,
@@ -4536,7 +4536,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.15,
+     "bottom13_P": 20.61
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -4876,7 +4881,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 12.65,
+     "bottom13_P": 20.55
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -5204,7 +5214,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 12.92,
+     "bottom13_P": 20.91
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -5550,7 +5565,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.81,
+     "bottom13_P": 21.63
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -5910,7 +5930,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 12.85,
+     "bottom13_P": 22.31
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -6250,7 +6275,12 @@
     "protein_atom": "CE",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 16.24,
+     "bottom13_P": 23.89
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -6606,7 +6636,12 @@
     "protein_atom": "NZ",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 15.77,
+     "bottom13_P": 23.61
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -6935,7 +6970,12 @@
     "protein_atom": "CE",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 16.08,
+     "bottom13_P": 23.84
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -7283,7 +7323,12 @@
     "protein_atom": "NZ",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 15.78,
+     "bottom13_P": 23.75
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -7632,7 +7677,12 @@
     "protein_atom": "CE",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 15.84,
+     "bottom13_P": 23.93
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -7978,7 +8028,12 @@
     "protein_atom": "OD1",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.46,
+     "bottom13_P": 19.4
+    }
    },
    "mg": {
     "mg_plddt": 89.6,
@@ -8105,14 +8160,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.15,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.145
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.252
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.343
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.76,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.76,
+      "bottom13_P": 20.71
+     }
     },
     "bridge": true
    },
@@ -8479,7 +8565,12 @@
     "protein_atom": "OD1",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.42,
+     "bottom13_P": 19.06
+    }
    },
    "mg": {
     "mg_plddt": 88.32,
@@ -8606,14 +8697,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.2,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "NE2",
+      "dist": 2.204
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.275
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.396
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.57,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.57,
+      "bottom13_P": 20.24
+     }
     },
     "bridge": true
    },
@@ -8958,7 +9080,12 @@
     "protein_atom": "OD1",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.28,
+     "bottom13_P": 19.05
+    }
    },
    "mg": {
     "mg_plddt": 88.22,
@@ -9085,14 +9212,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.14,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.14
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.295
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.318
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.73,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.73,
+      "bottom13_P": 20.29
+     }
     },
     "bridge": true
    },
@@ -9448,7 +9606,12 @@
     "protein_atom": "OD1",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 12.92,
+     "bottom13_P": 19.36
+    }
    },
    "mg": {
     "mg_plddt": 87.24,
@@ -9588,15 +9751,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
-     36,
-     22
+     35,
+     36
     ],
+    "d_min_triad_V36O": 2.15,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "NE2",
+      "dist": 2.15
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.19
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.342
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": false,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.3,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.3,
+      "bottom13_P": 20.57
+     }
     },
     "bridge": true
    },
@@ -9938,7 +10131,12 @@
     "protein_atom": "OD1",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.37,
+     "bottom13_P": 19.43
+    }
    },
    "mg": {
     "mg_plddt": 87.12,
@@ -10065,14 +10263,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.17,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.169
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.298
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.448
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.52,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.52,
+      "bottom13_P": 20.52
+     }
     },
     "bridge": true
    },
@@ -10457,7 +10686,12 @@
     "protein_atom": "NZ",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 14.79,
+     "bottom13_P": 23.47
+    }
    },
    "mg": {
     "mg_plddt": 93.83,
@@ -10570,14 +10804,45 @@
      "atom": "N1"
     },
     "catalytic_shell_residues": [
+     22,
      35,
-     36,
-     22
+     36
     ],
+    "d_min_triad_V36O": 2.13,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.13
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.291
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.376
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.51,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.51,
+      "bottom13_P": 27.12
+     }
     },
     "bridge": true
    },
@@ -10926,7 +11191,12 @@
     "protein_atom": "NZ",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 14.66,
+     "bottom13_P": 23.69
+    }
    },
    "mg": {
     "mg_plddt": 93.75,
@@ -11039,14 +11309,45 @@
      "atom": "N1"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.17,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.173
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.325
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.455
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.49,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.49,
+      "bottom13_P": 27.4
+     }
     },
     "bridge": true
    },
@@ -11393,7 +11694,12 @@
     "protein_atom": "NZ",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 14.96,
+     "bottom13_P": 23.62
+    }
    },
    "mg": {
     "mg_plddt": 93.71,
@@ -11506,14 +11812,45 @@
      "atom": "N1"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.14,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "NE2",
+      "dist": 2.136
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.379
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.441
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.83,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.83,
+      "bottom13_P": 27.32
+     }
     },
     "bridge": true
    },
@@ -11898,7 +12235,12 @@
     "protein_atom": "NZ",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 14.77,
+     "bottom13_P": 23.67
+    }
    },
    "mg": {
     "mg_plddt": 93.62,
@@ -12011,14 +12353,45 @@
      "atom": "C6"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.11,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.106
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.302
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.302
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": true
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.44,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.44,
+      "bottom13_P": 27.23
+     }
     },
     "bridge": true
    },
@@ -12366,7 +12739,12 @@
     "protein_atom": "NZ",
     "junction_chain": "C",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 15.01,
+     "bottom13_P": 23.82
+    }
    },
    "mg": {
     "mg_plddt": 93.44,
@@ -12479,14 +12857,45 @@
      "atom": "C6"
     },
     "catalytic_shell_residues": [
+     22,
      35,
-     36,
-     22
+     36
     ],
+    "d_min_triad_V36O": 2.14,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.141
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.253
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.364
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.66,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.66,
+      "bottom13_P": 27.42
+     }
     },
     "bridge": true
    },
@@ -12833,7 +13242,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.87,
+     "bottom13_P": 24.53
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -13180,7 +13594,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 13.92,
+     "bottom13_P": 25.07
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -13545,7 +13964,12 @@
     "protein_atom": "OD1",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 15.1,
+     "bottom13_P": 25.46
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -13797,12 +14221,17 @@
    "catalytic_triad_min_DNA": 74.82,
    "catalytic_triad_min_phosphate": 74.82,
    "junction": {
-    "cat_triad_to_junction_phosphate": 124.7,
+    "cat_triad_to_junction_phosphate": 122.04,
     "protein_res": 37,
     "protein_atom": "O",
     "junction_chain": "C",
-    "junction_res": 12,
-    "junction_atom": "P"
+    "junction_res": 13,
+    "junction_atom": "P",
+    "junction_min_candidate": "bottom13_P",
+    "junction_candidate_distances": {
+     "top18_P": 130.17,
+     "bottom13_P": 122.04
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -14059,7 +14488,12 @@
     "protein_atom": "CB",
     "junction_chain": "B",
     "junction_res": 18,
-    "junction_atom": "P"
+    "junction_atom": "P",
+    "junction_min_candidate": "top18_P",
+    "junction_candidate_distances": {
+     "top18_P": 102.95,
+     "bottom13_P": 104.04
+    }
    },
    "mg": null,
    "token_counts_n": 183
@@ -16198,7 +16632,7 @@
     ],
     "junction_cat_triad_distance": [
      13.87,
-     124.7
+     122.04
     ]
    },
    "means": {
@@ -16250,7 +16684,7 @@
     "catalytic_phosphate_min_D17": 36.366,
     "catalytic_min_D26": 38.962,
     "catalytic_phosphate_min_D26": 38.978,
-    "junction_cat_triad_distance": 54.108
+    "junction_cat_triad_distance": 53.576
    },
    "contact_res_union": [
     36,
@@ -20759,6 +21193,63 @@
    "K51_NZ_to_Y18_P": 6.65,
    "D8_OD1_to_Y18_P": 8.31
   },
+  "bridge_definition": {
+   "protein_side": "<= 2.6 A from any D22/Q35/K37 atom or the V36 O atom",
+   "phosphate_side": "<= 3.8 A from any DNA phosphate atom (P/OP1/OP2/OP3)",
+   "note": "v1.2.0 fix: earlier code applied the 3.0 A coordination-shell cutoff on the protein side although the text stated 2.6 A; all 10 Mg2+ models have their nearest D22/Q35/K37/V36-O atom at 2.11-2.20 A, so the 2.6 A definition is satisfied 10/10 and the bridge count is unchanged"
+  },
+  "bridge_sensitivity_phosphate": {
+   "<=3.8A": {
+    "models": 10,
+    "of": 10,
+    "which": [
+     "dsdna29_native_mg_m0",
+     "dsdna29_native_mg_m1",
+     "dsdna29_native_mg_m2",
+     "dsdna29_native_mg_m3",
+     "dsdna29_native_mg_m4",
+     "dsdna29_shuffled_mg_m0",
+     "dsdna29_shuffled_mg_m1",
+     "dsdna29_shuffled_mg_m2",
+     "dsdna29_shuffled_mg_m3",
+     "dsdna29_shuffled_mg_m4"
+    ]
+   },
+   "<=3.5A": {
+    "models": 9,
+    "of": 10,
+    "which": [
+     "dsdna29_native_mg_m0",
+     "dsdna29_native_mg_m1",
+     "dsdna29_native_mg_m2",
+     "dsdna29_native_mg_m4",
+     "dsdna29_shuffled_mg_m0",
+     "dsdna29_shuffled_mg_m1",
+     "dsdna29_shuffled_mg_m2",
+     "dsdna29_shuffled_mg_m3",
+     "dsdna29_shuffled_mg_m4"
+    ]
+   },
+   "<=3.2A": {
+    "models": 6,
+    "of": 10,
+    "which": [
+     "dsdna29_native_mg_m1",
+     "dsdna29_native_mg_m2",
+     "dsdna29_shuffled_mg_m1",
+     "dsdna29_shuffled_mg_m2",
+     "dsdna29_shuffled_mg_m3",
+     "dsdna29_shuffled_mg_m4"
+    ]
+   },
+   "<=3.0A": {
+    "models": 1,
+    "of": 10,
+    "which": [
+     "dsdna29_shuffled_mg_m3"
+    ]
+   }
+  },
   "native_mg_vs_shuffled_mg": {
    "mg_D22": {
     "native_mg_range": [
@@ -20983,14 +21474,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.15,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.145
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.252
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.343
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.76,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.76,
+      "bottom13_P": 20.71
+     }
     },
     "bridge": true
    },
@@ -21119,14 +21641,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.2,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "NE2",
+      "dist": 2.204
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.275
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.396
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.57,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.57,
+      "bottom13_P": 20.24
+     }
     },
     "bridge": true
    },
@@ -21255,14 +21808,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.14,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.14
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.295
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.318
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.73,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.73,
+      "bottom13_P": 20.29
+     }
     },
     "bridge": true
    },
@@ -21404,15 +21988,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
-     36,
-     22
+     35,
+     36
     ],
+    "d_min_triad_V36O": 2.15,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "NE2",
+      "dist": 2.15
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.19
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.342
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": false,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.3,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.3,
+      "bottom13_P": 20.57
+     }
     },
     "bridge": true
    },
@@ -21541,14 +22155,45 @@
      "atom": "N9"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.17,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.169
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.298
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.448
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 14.52,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 14.52,
+      "bottom13_P": 20.52
+     }
     },
     "bridge": true
    },
@@ -21663,14 +22308,45 @@
      "atom": "N1"
     },
     "catalytic_shell_residues": [
+     22,
      35,
-     36,
-     22
+     36
     ],
+    "d_min_triad_V36O": 2.13,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.13
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.291
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.376
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": false,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.51,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.51,
+      "bottom13_P": 27.12
+     }
     },
     "bridge": true
    },
@@ -21785,14 +22461,45 @@
      "atom": "N1"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.17,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.173
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.325
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.455
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.49,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.49,
+      "bottom13_P": 27.4
+     }
     },
     "bridge": true
    },
@@ -21907,14 +22614,45 @@
      "atom": "N1"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.14,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "NE2",
+      "dist": 2.136
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.379
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.441
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.83,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.83,
+      "bottom13_P": 27.32
+     }
     },
     "bridge": true
    },
@@ -22029,14 +22767,45 @@
      "atom": "C6"
     },
     "catalytic_shell_residues": [
-     35,
      22,
+     35,
      36
     ],
+    "d_min_triad_V36O": 2.11,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.106
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.302
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.302
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": true
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.44,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.44,
+      "bottom13_P": 27.23
+     }
     },
     "bridge": true
    },
@@ -22151,16 +22920,739 @@
      "atom": "C6"
     },
     "catalytic_shell_residues": [
+     22,
      35,
-     36,
-     22
+     36
     ],
+    "d_min_triad_V36O": 2.14,
+    "triad_V36O_atoms_le_2p6A": [
+     {
+      "res": 35,
+      "atom": "OE1",
+      "dist": 2.141
+     },
+     {
+      "res": 36,
+      "atom": "O",
+      "dist": 2.253
+     },
+     {
+      "res": 22,
+      "atom": "OD2",
+      "dist": 2.364
+     }
+    ],
+    "bridge_protein_threshold_A": 2.6,
+    "bridge_phosphate_threshold_A": 3.8,
+    "bridge_by_phos_threshold": {
+     "3.8": true,
+     "3.5": true,
+     "3.2": true,
+     "3.0": false
+    },
     "mg_junction": {
      "mg_to_junction_phosphate": 19.66,
      "chain": "C",
-     "res": 18
+     "res": 18,
+     "min_candidate": "top18_P",
+     "candidate_distances": {
+      "top18_P": 19.66,
+      "bottom13_P": 27.42
+     }
     },
     "bridge": true
+   }
+  }
+ },
+ "junction_definition": {
+  "rule": "36/37 junction = phosphodiester step top 17|18 (top p = tRNA p+19). Each nucleotide's P is its 5'-phosphate: top 18 P is the top-strand phosphate of that step; on the antiparallel bottom strand (bottom q pairs top 30-q) the same step is bottom 13 P (bottom 13 pairs top 17; its 5'-phosphate links bottom 13 to bottom 12, which pairs top 18).",
+  "candidates": [
+   "top 18 P",
+   "bottom 13 P"
+  ],
+  "previous_v1_1_0_definition": "top 18 P or bottom 12 P; bottom 12 P is the bottom 12|11 step (pairing top 18|19), one nucleotide off in 5'-phosphate orientation",
+  "dna_junction_min_candidate_by_condition": {
+   "dsdna29_native": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P"
+   ],
+   "dsdna29_shuffled": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P"
+   ],
+   "dsdna29_native_mg": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P"
+   ],
+   "dsdna29_shuffled_mg": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P"
+   ],
+   "dsdna29_2ostref": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "bottom13_P",
+    "top18_P"
+   ]
+  },
+  "mg_junction_min_candidate_by_condition": {
+   "dsdna29_native_mg": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P"
+   ],
+   "dsdna29_shuffled_mg": [
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P",
+    "top18_P"
+   ]
+  },
+  "mg_junction_top18_P_models": 10,
+  "mg_junction_models_total": 10,
+  "numeric_effect": "the minimum stays on top 18 P in 25/25 DNA models (10/10 Mg2+ models); reported junction distances are unchanged, but the candidate set is now correct"
+ },
+ "ranking_score_check": {
+  "formula": "0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered - 100*has_clash",
+  "note": "calc uses the stored 2-decimal ipTM/pTM values; exact = equal at 6 decimals; 2dp = equal after rounding to 2 decimals; residuals are explained by 2-decimal input/output rounding (up to 0.005 from rounded ipTM/pTM alone)",
+  "n_models": 35,
+  "n_exact": 6,
+  "n_match_2dp": 28,
+  "n_mismatch": 7,
+  "mean_abs_residual": 0.003143,
+  "max_abs_residual": 0.008,
+  "max_residual_model": "dsdna29_native_mg_m4",
+  "max_residual_calc": 0.548,
+  "max_residual_stored": 0.54,
+  "mismatches": [
+   {
+    "condition": "pretrna536_native",
+    "short": "P",
+    "model": 4,
+    "calc": 0.126,
+    "stored": 0.12,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 1,
+    "calc": 0.424,
+    "stored": 0.43,
+    "residual": -0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 3,
+    "calc": 0.406,
+    "stored": 0.4,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 2,
+    "calc": 0.676,
+    "stored": 0.67,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 3,
+    "calc": 0.676,
+    "stored": 0.67,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 4,
+    "calc": 0.676,
+    "stored": 0.67,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native_mg",
+    "short": "N+Mg",
+    "model": 4,
+    "calc": 0.548,
+    "stored": 0.54,
+    "residual": 0.008,
+    "exact_match": false,
+    "match_2dp": false
+   }
+  ],
+  "per_model": [
+   {
+    "condition": "trna73_native",
+    "short": "T",
+    "model": 0,
+    "calc": 0.214,
+    "stored": 0.21,
+    "residual": 0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "trna73_native",
+    "short": "T",
+    "model": 1,
+    "calc": 0.206,
+    "stored": 0.21,
+    "residual": -0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "trna73_native",
+    "short": "T",
+    "model": 2,
+    "calc": 0.168,
+    "stored": 0.17,
+    "residual": -0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "trna73_native",
+    "short": "T",
+    "model": 3,
+    "calc": 0.162,
+    "stored": 0.16,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "trna73_native",
+    "short": "T",
+    "model": 4,
+    "calc": 0.16,
+    "stored": 0.16,
+    "residual": 0.0,
+    "exact_match": true,
+    "match_2dp": true
+   },
+   {
+    "condition": "pretrna536_native",
+    "short": "P",
+    "model": 0,
+    "calc": 0.266,
+    "stored": 0.27,
+    "residual": -0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "pretrna536_native",
+    "short": "P",
+    "model": 1,
+    "calc": 0.248,
+    "stored": 0.25,
+    "residual": -0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "pretrna536_native",
+    "short": "P",
+    "model": 2,
+    "calc": 0.224,
+    "stored": 0.22,
+    "residual": 0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "pretrna536_native",
+    "short": "P",
+    "model": 3,
+    "calc": 0.126,
+    "stored": 0.13,
+    "residual": -0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "pretrna536_native",
+    "short": "P",
+    "model": 4,
+    "calc": 0.126,
+    "stored": 0.12,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 0,
+    "calc": 0.45,
+    "stored": 0.45,
+    "residual": 0.0,
+    "exact_match": true,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 1,
+    "calc": 0.424,
+    "stored": 0.43,
+    "residual": -0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 2,
+    "calc": 0.406,
+    "stored": 0.41,
+    "residual": -0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 3,
+    "calc": 0.406,
+    "stored": 0.4,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native",
+    "short": "N",
+    "model": 4,
+    "calc": 0.39,
+    "stored": 0.39,
+    "residual": 0.0,
+    "exact_match": true,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 0,
+    "calc": 0.728,
+    "stored": 0.73,
+    "residual": -0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 1,
+    "calc": 0.712,
+    "stored": 0.71,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 2,
+    "calc": 0.676,
+    "stored": 0.67,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 3,
+    "calc": 0.676,
+    "stored": 0.67,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_shuffled",
+    "short": "S",
+    "model": 4,
+    "calc": 0.676,
+    "stored": 0.67,
+    "residual": 0.006,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_native_mg",
+    "short": "N+Mg",
+    "model": 0,
+    "calc": 0.634,
+    "stored": 0.63,
+    "residual": 0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_native_mg",
+    "short": "N+Mg",
+    "model": 1,
+    "calc": 0.592,
+    "stored": 0.59,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_native_mg",
+    "short": "N+Mg",
+    "model": 2,
+    "calc": 0.592,
+    "stored": 0.59,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_native_mg",
+    "short": "N+Mg",
+    "model": 3,
+    "calc": 0.548,
+    "stored": 0.55,
+    "residual": -0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_native_mg",
+    "short": "N+Mg",
+    "model": 4,
+    "calc": 0.548,
+    "stored": 0.54,
+    "residual": 0.008,
+    "exact_match": false,
+    "match_2dp": false
+   },
+   {
+    "condition": "dsdna29_shuffled_mg",
+    "short": "S+Mg",
+    "model": 0,
+    "calc": 0.786,
+    "stored": 0.79,
+    "residual": -0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled_mg",
+    "short": "S+Mg",
+    "model": 1,
+    "calc": 0.784,
+    "stored": 0.78,
+    "residual": 0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled_mg",
+    "short": "S+Mg",
+    "model": 2,
+    "calc": 0.784,
+    "stored": 0.78,
+    "residual": 0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled_mg",
+    "short": "S+Mg",
+    "model": 3,
+    "calc": 0.776,
+    "stored": 0.78,
+    "residual": -0.004,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_shuffled_mg",
+    "short": "S+Mg",
+    "model": 4,
+    "calc": 0.76,
+    "stored": 0.76,
+    "residual": 0.0,
+    "exact_match": true,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_2ostref",
+    "short": "R",
+    "model": 0,
+    "calc": 0.342,
+    "stored": 0.34,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_2ostref",
+    "short": "R",
+    "model": 1,
+    "calc": 0.312,
+    "stored": 0.31,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_2ostref",
+    "short": "R",
+    "model": 2,
+    "calc": 0.312,
+    "stored": 0.31,
+    "residual": 0.002,
+    "exact_match": false,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_2ostref",
+    "short": "R",
+    "model": 3,
+    "calc": 0.22,
+    "stored": 0.22,
+    "residual": 0.0,
+    "exact_match": true,
+    "match_2dp": true
+   },
+   {
+    "condition": "dsdna29_2ostref",
+    "short": "R",
+    "model": 4,
+    "calc": 0.22,
+    "stored": 0.22,
+    "residual": 0.0,
+    "exact_match": true,
+    "match_2dp": true
+   }
+  ]
+ },
+ "shuffle_vs_native_cross_pairs": {
+  "note": "a = native condition, b = shuffled condition; b_gt_a = number of the 25 cross pairs (5 shuffled models x 5 native models) in which the shuffled value exceeds the native value (for PAE lower is the better direction); ties are counted separately. noMg: a=dsdna29_native, b=dsdna29_shuffled; Mg: a=dsdna29_native_mg, b=dsdna29_shuffled_mg",
+  "metrics": [
+   "iptm",
+   "ptm",
+   "ranking_score",
+   "pair_iptm_A_NA_mean",
+   "plddt_A_all",
+   "plddt_A_CA",
+   "plddt_NA",
+   "pae_min_A_to_NA",
+   "pae_median_A_to_NA",
+   "contacts_lt4",
+   "contacts_lt2",
+   "base_contacts_lt4",
+   "min_atom_dist",
+   "catalytic_triad_min_DNA"
+  ],
+  "noMg": {
+   "iptm": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "ptm": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "ranking_score": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "pair_iptm_A_NA_mean": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "plddt_A_all": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "plddt_A_CA": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "plddt_NA": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "pae_min_A_to_NA": {
+    "b_gt_a": 0,
+    "a_gt_b": 25,
+    "ties": 0,
+    "of": 25
+   },
+   "pae_median_A_to_NA": {
+    "b_gt_a": 0,
+    "a_gt_b": 25,
+    "ties": 0,
+    "of": 25
+   },
+   "contacts_lt4": {
+    "b_gt_a": 13,
+    "a_gt_b": 11,
+    "ties": 1,
+    "of": 25
+   },
+   "contacts_lt2": {
+    "b_gt_a": 9,
+    "a_gt_b": 11,
+    "ties": 5,
+    "of": 25
+   },
+   "base_contacts_lt4": {
+    "b_gt_a": 21,
+    "a_gt_b": 4,
+    "ties": 0,
+    "of": 25
+   },
+   "min_atom_dist": {
+    "b_gt_a": 19,
+    "a_gt_b": 6,
+    "ties": 0,
+    "of": 25
+   },
+   "catalytic_triad_min_DNA": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   }
+  },
+  "Mg": {
+   "iptm": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "ptm": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "ranking_score": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "pair_iptm_A_NA_mean": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "plddt_A_all": {
+    "b_gt_a": 22,
+    "a_gt_b": 3,
+    "ties": 0,
+    "of": 25
+   },
+   "plddt_A_CA": {
+    "b_gt_a": 23,
+    "a_gt_b": 2,
+    "ties": 0,
+    "of": 25
+   },
+   "plddt_NA": {
+    "b_gt_a": 25,
+    "a_gt_b": 0,
+    "ties": 0,
+    "of": 25
+   },
+   "pae_min_A_to_NA": {
+    "b_gt_a": 0,
+    "a_gt_b": 25,
+    "ties": 0,
+    "of": 25
+   },
+   "pae_median_A_to_NA": {
+    "b_gt_a": 0,
+    "a_gt_b": 25,
+    "ties": 0,
+    "of": 25
+   },
+   "contacts_lt4": {
+    "b_gt_a": 15,
+    "a_gt_b": 9,
+    "ties": 1,
+    "of": 25
+   },
+   "contacts_lt2": {
+    "b_gt_a": 19,
+    "a_gt_b": 3,
+    "ties": 3,
+    "of": 25
+   },
+   "base_contacts_lt4": {
+    "b_gt_a": 0,
+    "a_gt_b": 25,
+    "ties": 0,
+    "of": 25
+   },
+   "min_atom_dist": {
+    "b_gt_a": 0,
+    "a_gt_b": 25,
+    "ties": 0,
+    "of": 25
+   },
+   "catalytic_triad_min_DNA": {
+    "b_gt_a": 18,
+    "a_gt_b": 7,
+    "ties": 0,
+    "of": 25
    }
   }
  },
@@ -22881,7 +24373,19 @@
     ]
    }
   },
-  "definition": "heavy-atom protein-NA atom pairs within 2.0 A (AF3 summary has_clash is 0.0 for all 35 models)"
+  "definition": "heavy-atom protein-NA atom pairs within 2.0 A (AF3 summary has_clash is 0.0 for all 35 models)",
+  "atom_class_counts": {
+   "phosphate": 81,
+   "sugar": 15,
+   "base": 21,
+   "total": 117
+  },
+  "atom_class_rule": {
+   "phosphate": "P, OP1, OP2, OP3",
+   "sugar": "atoms with a prime mark (O2', O3', ...); thymine C7 methyl is NOT sugar",
+   "base": "all other nucleobase atoms, including thymine C7 methyl",
+   "v1.2.0_fix": "9 thymine C7-methyl pairs reclassified sugar -> base (sugar 24 -> 15; base 12 -> 21; phosphate 81 unchanged)"
+  }
  },
  "residue_profiles": {
   "trna73_native": {
@@ -25793,7 +27297,7 @@
     0.4,
     1.0,
     1.0,
-    0.4,
+    0.6,
     0.0,
     0.0,
     0.0,
@@ -25910,7 +27414,7 @@
     0.0,
     0.0,
     0.0,
-    0.0,
+    0.2,
     0.0,
     0.0,
     0.0,
