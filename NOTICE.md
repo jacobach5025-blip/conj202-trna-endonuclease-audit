@@ -1,12 +1,12 @@
 # NOTICE — attribution, AF3 terms, prior-work respect and licence scope
 
-**Version 1.0.0 · 업데이트: 2026-12-28 13:25 KST**
+**Version 1.0.0 · 업데이트: 2026-12-28 13:42 KST**
 
-> **Status note.** This is a **local preprint build** (`publish/conj202-trna-endonuclease-audit/`, single local git commit; **not yet pushed to GitHub; no Release; no Zenodo record; DOI pending**). **Seven** AlphaFold Server complex jobs were executed by the author (each 5 models, 35 models in total): `CONJ202_nuclease_tRNA73_native` (seed **202001**), `CONJ202_nuclease_pretRNA536_native` (seed **202004**), `CONJ202_nuclease_dsDNA29_native` (seed **202006**), `CONJ202_nuclease_dsDNA29_shuffled` (seed **202007**), `CONJ202_nuclease_dsDNA29_2OSTref` (seed **202008**), `CONJ202_nuclease_dsDNA29_native_MG` (seed **202010**) and `CONJ202_nuclease_dsDNA29_shuffled_MG` (seed **202011**), all `useStructureTemplate: false`.
+> **Status note.** This is a **public preprint package** — GitHub [jacobach5025-blip/conj202-trna-endonuclease-audit](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit) (Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0), id 500355961; tag → `f6c20965`) · Zenodo record [25705364](https://zenodo.org/records/25705364) (v1.0.0 Version DOI [10.5281/zenodo.25705364](https://doi.org/10.5281/zenodo.25705364); Concept DOI [10.5281/zenodo.25705363](https://doi.org/10.5281/zenodo.25705363)). **Seven** AlphaFold Server complex jobs were executed by the author (each 5 models, 35 models in total): `CONJ202_nuclease_tRNA73_native` (seed **202001**), `CONJ202_nuclease_pretRNA536_native` (seed **202004**), `CONJ202_nuclease_dsDNA29_native` (seed **202006**), `CONJ202_nuclease_dsDNA29_shuffled` (seed **202007**), `CONJ202_nuclease_dsDNA29_2OSTref` (seed **202008**), `CONJ202_nuclease_dsDNA29_native_MG` (seed **202010**) and `CONJ202_nuclease_dsDNA29_shuffled_MG` (seed **202011**), all `useStructureTemplate: false`.
 
 ## 1. Scope
 
-This package is the record of a computational preprint prepared on 2026-12-28 (KST) that independently audits Claude Conjecture #202 (some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme). It contains no new wet-lab data and has not been peer reviewed. **Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561). **Status:** local preprint build (not yet submitted · DOI pending).
+This package is the record of a computational preprint prepared on 2026-12-28 (KST) that independently audits Claude Conjecture #202 (some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme). It contains no new wet-lab data and has not been peer reviewed. **Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561). **Status:** public preprint — GitHub Release v1.0.0 (id 500355961) · Zenodo record 25705364 (Version DOI [10.5281/zenodo.25705364](https://doi.org/10.5281/zenodo.25705364); Concept DOI [10.5281/zenodo.25705363](https://doi.org/10.5281/zenodo.25705363)).
 
 ## 2. AI collaboration notice
 
@@ -41,3 +41,7 @@ Prior-work files were read for comparison only; their content remains under thei
 ## 6. Data and privacy
 
 No secrets, tokens, API keys, phone numbers or personal contact details are included. The package contains only public database-derived sequences/metadata and locally computed derived numbers.
+
+---
+
+**업데이트: 2026-12-28 13:42 KST** · v1.0.0 · published preprint · Version DOI 10.5281/zenodo.25705364 (Concept DOI 10.5281/zenodo.25705363) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

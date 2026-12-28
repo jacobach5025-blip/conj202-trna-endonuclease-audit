@@ -1,7 +1,9 @@
 # Independent computational audit of Claude Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition, 35-model AlphaFold 3 template-free test of mature tRNA-73 and pre-tRNA-536 (RNA) versus 29-bp dsDNA native / shuffled / ± Mg²⁺ / 2OST-reference
 
-**업데이트: 2026-12-28 13:25 KST** · **Version 1.0.0 — local build (not yet submitted to a repository or archive · DOI pending)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**  
+**업데이트: 2026-12-28 13:42 KST** · **Version 1.0.0 — published (Release v1.0.0 · Zenodo record 25705364)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**  
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)  
+**DOI:** [10.5281/zenodo.25705364](https://doi.org/10.5281/zenodo.25705364) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25705363](https://doi.org/10.5281/zenodo.25705363); Zenodo record <https://zenodo.org/records/25705364>)  
+**Status:** public preprint — GitHub [jacobach5025-blip/conj202-trna-endonuclease-audit](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit), Release `v1.0.0` (id 500355961); Zenodo record [25705364](https://zenodo.org/records/25705364) (v1.0.0, Preprint)  
 **Licence:** text, tables, figures CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AlphaFold Server output under the AlphaFold Server Output Terms of Use (`terms_of_use.md`)  
 **Companion files:** `README.md` · `MANUSCRIPT_KO.pdf` (Korean typeset version) · `data/verified_numbers.json` · `figures/` · `inputs/` · `scripts/` · `docs/phase1-audit-2026-12-28.md`
 
@@ -30,8 +32,9 @@
 | Title | Independent computational audit of Claude Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition, 35-model AlphaFold 3 template-free test of tRNA73 and pre-tRNA536 (RNA) versus 29-bp dsDNA native / shuffled / ± Mg²⁺ / 2OST-reference |
 | Author | Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 |
 | Version · resource type | v1.0.0 · **Preprint** (computational; not peer reviewed; no wet-lab data) |
-| Status | **Local build** (single commit; not yet pushed to GitHub; no Release; no Zenodo record; **DOI pending**) |
-| **업데이트** | **업데이트: 2026-12-28 13:25 KST** |
+| DOI | [10.5281/zenodo.25705364](https://doi.org/10.5281/zenodo.25705364) (v1.0.0 Version DOI) · [10.5281/zenodo.25705363](https://doi.org/10.5281/zenodo.25705363) (Concept DOI) |
+| Status | Public preprint — GitHub [jacobach5025-blip/conj202-trna-endonuclease-audit](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit), Release `v1.0.0` (id 500355961); Zenodo record [25705364](https://zenodo.org/records/25705364) (v1.0.0, Preprint) |
+| **업데이트** | **업데이트: 2026-12-28 13:42 KST** |
 | Data date | 2026-12-28 (KST): Phase-1 public snapshots (11:45–12:17 KST) + seven AF3 jobs (outputs saved 12:29–13:10 KST) |
 | Conjecture | Claude Conjecture #202, Version 3, released 2026-12-17T16:20:59Z, status conjecture (Open), content_sha256 `16335696b592fbdb365ad7c9e4766ed5691da0277eb1d8e89615fc8d849ec7d8` |
 | Representative protein | `YP_009788421.1` (UniProt `A0A288TXW0`), 125 aa, *Enterococcus phage* EFP01, `HOR47_gp109`; Pfam PF11645 (PDDEXK_5); InterPro IPR021671, IPR011856 |
@@ -45,7 +48,8 @@
 
 | Version | Date · update | Changes |
 | --- | --- | --- |
-| **v1.0.0** | 2026-12-28 · **업데이트: 2026-12-28 13:25 KST** | Initial build of the #202 package (local; single commit; not yet submitted · DOI pending). Phase-1 re-verification (YP_009788421.1 125 aa, PF11645 98.0 bits, split tRNA-Asn(GTT) 73 nt + 463-nt insert, stem 7/8, catalytic mapping D22/Q35/K37 ↔ 2OST D36/Q49/K51, AFDB 404, 0 prior audits in searched public indexes). Seven AF3 conditions × 5 models = **35 models** (tRNA73 202001; pre-tRNA536 202004; dsDNA29 native 202006; shuffled 202007; native+Mg 202010; shuffled+Mg 202011; 2OSTref 202008), all template-free (`_ma_template` 0 rows), chain identity verified per model including the Mg²⁺-job chain reordering (B = MG, C/D = DNA). All metrics recomputed from mmCIF/full-data/summary confidences into `data/verified_numbers.json`. Figures 1–4 (300 dpi PNG + PDF), 35-model table (Appendix A), verdict table (Appendix B), Korean typeset `MANUSCRIPT_KO.pdf`. |
+| **v1.0.0** | 2026-12-28 · **업데이트: 2026-12-28 13:42 KST** | First build of the #202 package (single commit; subsequently published as GitHub Release v1.0.0 (id 500355961, tag on `f6c20965`) and Zenodo record 25705364 — v1.0.0 Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363). Phase-1 re-verification (YP_009788421.1 125 aa, PF11645 98.0 bits, split tRNA-Asn(GTT) 73 nt + 463-nt insert, stem 7/8, catalytic mapping D22/Q35/K37 ↔ 2OST D36/Q49/K51, AFDB 404, 0 prior audits in searched public indexes). Seven AF3 conditions × 5 models = **35 models** (tRNA73 202001; pre-tRNA536 202004; dsDNA29 native 202006; shuffled 202007; native+Mg 202010; shuffled+Mg 202011; 2OSTref 202008), all template-free (`_ma_template` 0 rows), chain identity verified per model including the Mg²⁺-job chain reordering (B = MG, C/D = DNA). All metrics recomputed from mmCIF/full-data/summary confidences into `data/verified_numbers.json`. Figures 1–4 (300 dpi PNG + PDF), 35-model table (Appendix A), verdict table (Appendix B), Korean typeset `MANUSCRIPT_KO.pdf`. |
+| — | **2026-12-28 13:42 KST** | Metadata update (DOI recorded): v1.0.0 published as GitHub Release (id 500355961) and Zenodo record 25705364 (Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363) in README, CITATION.cff, NOTICE, MANUSCRIPT, LICENSE and LICENSE-DATA — metadata only; scientific text, numbers, scripts, figures and PDF unchanged. |
 ---
 
 ## 1. Introduction
@@ -296,6 +300,7 @@ All metrics are recomputed by `scripts/01_analyze_af3_35models.py` with NumPy fr
 
 ## 6. Data and code availability
 
+- **Package:** `publish/conj202-trna-endonuclease-audit/` — public preprint: GitHub [jacobach5025-blip/conj202-trna-endonuclease-audit](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit), Release v1.0.0 (id 500355961); Zenodo v1.0.0 Version DOI [10.5281/zenodo.25705364](https://doi.org/10.5281/zenodo.25705364) (Concept DOI [10.5281/zenodo.25705363](https://doi.org/10.5281/zenodo.25705363); record [25705364](https://zenodo.org/records/25705364)).
 - **Single derived-numbers file:** `data/verified_numbers.json` — 35 model rows, per-condition ranges and means, the 2×2 factorial table, 10 pairwise comparisons, Mg²⁺ geometry (per model and summary), `has_clash` vs overlap analysis, residue profiles, chain verification and reordering records, input checks and the Phase-1 snapshot (`data/phase1/`).
 - **Scripts:** `scripts/01_analyze_af3_35models.py` (recomputation; `--af3-root` points to the raw AF3 output), `scripts/02–05_make_fig*.py` (Figures 1–4, 300 dpi PNG + PDF), `scripts/06_build_ko_pdf.py` (Korean PDF), `scripts/07_verify_package.py` (package verification), `scripts/08_write_manuscript_md.py` (this Markdown from the JSON).
 - **Inputs:** `inputs/` — the 7 submitted AF3 job-request JSONs, `CONJ202_sequences.fasta`, `README_inputs.md`.
@@ -388,4 +393,4 @@ All metrics are recomputed by `scripts/01_analyze_af3_35models.py` with NumPy fr
 
 ---
 
-*업데이트: 2026-12-28 13:25 KST · v1.0.0 (local build; DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · AF3 metrics recomputed by `scripts/01_analyze_af3_35models.py` into `data/verified_numbers.json`.*
+*업데이트: 2026-12-28 13:42 KST · v1.0.0 published (Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · AF3 metrics recomputed by `scripts/01_analyze_af3_35models.py` into `data/verified_numbers.json`.*

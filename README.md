@@ -1,10 +1,12 @@
-# #202 phage tRNA 삽입물 PD-(D/E)XK 뉴클레아제 — 독립 컴퓨테이션 프리프린트 패키지: tRNA73·pre-tRNA536(RNA) vs 29 bp dsDNA 정상/셔플/±Mg²⁺/2OSTref, AF3 7조건 35모델 (template-free) — v1.0.0 로컬 빌드(미투고 · DOI pending)
+# #202 phage tRNA 삽입물 PD-(D/E)XK 뉴클레아제 — 독립 컴퓨테이션 프리프린트 패키지: tRNA73·pre-tRNA536(RNA) vs 29 bp dsDNA 정상/셔플/±Mg²⁺/2OSTref, AF3 7조건 35모델 (template-free) (v1.0.0 공개 프리프린트; Zenodo Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25705364-brightgreen.svg)](https://doi.org/10.5281/zenodo.25705364)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25705363-blue.svg)](https://doi.org/10.5281/zenodo.25705363)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
-![Status](https://img.shields.io/badge/status-local%20build%20%C2%B7%20DOI%20pending-yellow)
 
-**업데이트: 2026-12-28 13:25 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **상태: 로컬 빌드 — 단일 로컬 git 커밋; GitHub push·저장소 개설·Release·Zenodo 없음; DOI pending**
+**업데이트: 2026-12-28 13:42 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25705364](https://doi.org/10.5281/zenodo.25705364)** · **Concept DOI: [10.5281/zenodo.25705363](https://doi.org/10.5281/zenodo.25705363)** (all versions)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+**Status:** public preprint — GitHub [jacobach5025-blip/conj202-trna-endonuclease-audit](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0) (id 500355961) · Zenodo record [25705364](https://zenodo.org/records/25705364) (v1.0.0, Preprint)
 **Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음
 **English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (14쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`data/verified_numbers.json`](data/verified_numbers.json)
 
@@ -161,4 +163,4 @@ python3 scripts/07_verify_package.py                   # 검증 보고(표준출
 - RNA 기질 2종(tRNA73·pre-tRNA536) 모두 미지지 — 미접힘/미결합 음성.
 - dsDNA 도킹 + 2OST형 Mg²⁺ 브리지(10/10)는 국소 기하만 지지; 29 bp 서열 특이성은 미지지(셔플 역전 5/5 두 Mg 상태). 2OST 표적 DNA도 미결합.
 - `has_clash = 0.0`은 겹침 없음이 아님(29/35 모델 <2.0 Å, 최소 0.59 Å). 템플릿 0.
-- 선행 감사 0팀은 2026-12-28 검색 공개 인덱스 한정(우선권 주장 아님). **DOI pending · 미투고(로컬 빌드).**
+- 선행 감사 0팀은 2026-12-28 검색 공개 인덱스 한정(우선권 주장 아님). **공개 프리프린트 — GitHub Release v1.0.0 (id 500355961) · Zenodo v1.0.0 Version DOI 10.5281/zenodo.25705364 (Concept DOI 10.5281/zenodo.25705363; Zenodo record 25705364).**

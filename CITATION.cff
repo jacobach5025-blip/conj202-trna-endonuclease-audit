@@ -1,7 +1,7 @@
-# 업데이트: 2026-12-28 13:25 KST
-# Status: LOCAL BUILD — preprint package, single local git commit; not yet pushed to GitHub; no Release; no Zenodo record; DOI pending
+# 업데이트: 2026-12-28 13:42 KST
+# Status: published preprint — GitHub Release v1.0.0 (id 500355961) · Zenodo record 25705364 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25705364 · Concept DOI 10.5281/zenodo.25705363
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this local preprint package (v1.0.0; local build, DOI pending; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #202 (Version 3, 2026-12-17; https://conjectures.claude.com/genome-gazing/202), PDB 2OST (Zhao et al. EMBO J 2007, doi:10.1038/sj.emboj.7601672) and the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363; Zenodo record https://zenodo.org/records/25705364; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #202 (Version 3, 2026-12-17; https://conjectures.claude.com/genome-gazing/202), PDB 2OST (Zhao et al. EMBO J 2007, doi:10.1038/sj.emboj.7601672) and the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md)."
 type: software
 title: "Independent computational audit of Claude Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition, 35-model AlphaFold 3 template-free test of mature tRNA-73 and pre-tRNA-536 (RNA) versus 29-bp dsDNA native / shuffled / ± Mg²⁺ / 2OST-reference"
 abstract: >-
@@ -41,7 +41,8 @@ abstract: >-
   ~ pre-tRNA536 > tRNA73. AF3 supports a sequence-agnostic metal-phosphate-bridged dsDNA
   docking mode of YP_009788421.1; it does not support mature tRNA binding, pre-tRNA
   binding, 2OST-target binding or 29-bp sequence specificity. No wet-lab data; not peer
-  reviewed. Local build (v1.0.0, single local commit; not yet pushed; DOI pending).
+  reviewed. Published preprint (v1.0.0; Version DOI 10.5281/zenodo.25705364; Concept DOI
+  10.5281/zenodo.25705363; Zenodo record 25705364; GitHub Release v1.0.0).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
@@ -64,3 +65,24 @@ keywords:
   - Mg2+
   - composition-matched shuffle control
   - structural audit
+# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25705364 — Concept DOI (all versions): 10.5281/zenodo.25705363 — Zenodo record (v1.0.0): https://zenodo.org/records/25705364 — GitHub: https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit — Release v1.0.0 (id 500355961): https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 13:42 KST
+doi: "10.5281/zenodo.25705364"
+url: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25705364"
+    description: "Version DOI of v1.0.0 (this version; Zenodo record 25705364)"
+  - type: doi
+    value: "10.5281/zenodo.25705363"
+    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+  - type: url
+    value: "https://zenodo.org/records/25705364"
+    description: "Zenodo record (v1.0.0)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0"
+    description: "GitHub Release v1.0.0 (id 500355961)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit"
+    description: "GitHub repository"
+repository-code: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit"
+# 업데이트: 2026-12-28 13:42 KST · v1.0.0 published (Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
