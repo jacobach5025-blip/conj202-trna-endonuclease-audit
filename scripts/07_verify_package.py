@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 13:25 KST
-"""07_verify_package.py — verify the #202 local preprint package.
+# 업데이트: 2026-12-28 22:05 KST
+"""07_verify_package.py — verify the #202 local preprint package (v1.1.0 major revision).
 
 Checks (no network, read-only except an optional --out JSON report):
   * required files exist; 4 figures (PNG 300 dpi + PDF); 7 input JSONs
   * data/verified_numbers.json internal consistency (7 conditions x 5 = 35 models, template-free,
-    chain rearrangement 2 conditions, clash totals 29/35, 19/35, 117, 39)
+    chain rearrangement 2 conditions, clash totals 29/35, 19/35, 117, 39) — numbers unchanged in v1.1.0
   * MANUSCRIPT_KO.pdf: pages, bytes, SHA-256, per-page update stamp, text margin check,
     glyph coverage per embedded font (0 missing), forbidden string / secret scan
-  * text files: update stamp, forbidden degree/exaggeration strings (0 hits), secret patterns (0 hits)
-  * git (if repo present): one commit, clean working tree, tracked file count
+  * v1.1.0 revision wording present (single-seed caveat, exploratory descriptive separation,
+    has_clash global flag, ranking_score formula, inference-time template blocking) in MANUSCRIPT.md and PDF
+  * text files: update stamp, forbidden degree/exaggeration string and prohibited-wording scan (0 hits), secret patterns (0 hits)
+  * results/sha256_manifest.txt: every listed file matches its SHA-256 and the list covers all tracked files
+  * git (if repo present): clean working tree, >= 2 commits, tracked file count
 
 Usage:
   python3 scripts/07_verify_package.py [--out /path/outside/repo.json]
@@ -29,11 +32,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = "2026-12-28 13:25 KST"
+UPDATE_TS = os.environ.get("CONJ202_UPDATE_TS") or "2026-12-28 22:05 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
+VERSION = "1.1.0"
 
-# built from code points so that the literal strings never occur in this package
-FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08"]
+# built from code points / concatenation so that the literal strings never occur in this package
+FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world" + chr(39) + "s first",
+             "\ubaa8\uc21c", "contra" + "diction"]
+
+REVISION_KEYWORDS = {
+    "single_seed_caveat": ["\ub2e8\uc77c seed", "\uc2e4\uc9c8 n = 1"],
+    "exploratory_descriptive": ["\ud0d0\uc0c9\uc801 \uae30\uc220\ud1b5\uacc4"],
+    "global_clash_flag": ["\uc804\uc5ed \ucda9\ub3cc \uc784\uacc4\uce58"],
+    "ranking_score_formula": ["0.8\u00b7ipTM + 0.2\u00b7pTM"],
+    "template_blocking": ["MSA", "\ud559\uc2b5 \uae30\uc5b5"],
+}
+REVISION_KEYWORDS_EN = {
+    "single_seed_caveat": ["Single-seed caveat", "effective n = 1 per condition"],
+    "exploratory_descriptive": ["exploratory descriptive"],
+    "global_clash_flag": ["global clash flag"],
+    "ranking_score_formula": ["0.8\u00b7ipTM + 0.2\u00b7pTM"],
+    "template_blocking": ["inference-time template blocking"],
+}
 
 REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
@@ -52,6 +72,7 @@ REQUIRED = [
     "scripts/01_analyze_af3_35models.py", "scripts/02_make_fig1_factorial.py", "scripts/03_make_fig2_mg.py",
     "scripts/04_make_fig3_clash.py", "scripts/05_make_fig4_residues.py", "scripts/06_build_ko_pdf.py",
     "scripts/07_verify_package.py", "scripts/08_write_manuscript_md.py", "scripts/README.md",
+    "results/sha256_manifest.txt",
     "figures/fig1_factorial_iptm_pae.png", "figures/fig1_factorial_iptm_pae.pdf",
     "figures/fig2_mg_coordination.png", "figures/fig2_mg_coordination.pdf",
     "figures/fig3_clash_mismatch.png", "figures/fig3_clash_mismatch.pdf",
@@ -185,13 +206,15 @@ def main():
     forbidden_hits = {s: pdf_text.count(s) for s in FORBIDDEN}
     pdf_ok = (stamp_pages == pages and not margin_bad and not glyph_missing
               and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text)
+    rev_ko = {k: all(s in pdf_text for s in v) for k, v in REVISION_KEYWORDS.items()}
     report["checks"]["pdf"] = {
         "path": os.path.relpath(pdf_path, PKG), "pages": pages, "bytes": os.path.getsize(pdf_path),
         "sha256": sha256(pdf_path), "update_stamp_pages": f"{stamp_pages}/{pages}",
         "stamp_string": STAMP,
         "margin_out_of_bounds_blocks": len(margin_bad), "margin_examples": margin_bad[:5],
         "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
-        "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok)}
+        "revision_keywords_ko": rev_ko,
+        "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok and all(rev_ko.values()))}
     if not pdf_ok:
         report["ok"] = False
 
@@ -213,6 +236,46 @@ def main():
     text_ok = all(v["forbidden_ok"] and v["stamp_ok"] for v in text_report.values())
     report["checks"]["text_files"] = {"files": text_report, "ok": bool(text_ok)}
     if not text_ok:
+        report["ok"] = False
+
+    # ---------- v1.1.0 revision wording (English manuscript + CITATION)
+    ms = open(os.path.join(PKG, "MANUSCRIPT.md"), errors="replace").read()
+    rev_en = {k: all(s in ms for s in v) for k, v in REVISION_KEYWORDS_EN.items()}
+    cit = open(os.path.join(PKG, "CITATION.cff"), errors="replace").read()
+    rev_ok = all(rev_en.values()) and ("version: \"1.1.0\"" in cit) and ("1.1.0" in ms)
+    report["checks"]["revision_v1_1_0"] = {"manuscript_keywords_en": rev_en,
+                                           "citation_version_1_1_0": "version: \"1.1.0\"" in cit,
+                                           "ok": bool(rev_ok)}
+    if not rev_ok:
+        report["ok"] = False
+
+    # ---------- SHA-256 manifest
+    man_path = os.path.join(PKG, "results", "sha256_manifest.txt")
+    man_missing = []
+    man_mismatch = []
+    man_listed = []
+    if os.path.isfile(man_path):
+        for ln in open(man_path, errors="replace"):
+            ln = ln.rstrip("\n")
+            if not ln.strip():
+                continue
+            h, rel = ln.split("  ", 1)
+            man_listed.append(rel)
+            p = os.path.join(PKG, rel)
+            if not os.path.isfile(p):
+                man_missing.append(rel)
+            elif sha256(p) != h:
+                man_mismatch.append(rel)
+        tracked = set(subprocess.run(["git", "-C", PKG, "ls-files"], capture_output=True, text=True).stdout.splitlines())
+        tracked.discard("results/sha256_manifest.txt")
+        uncovered = sorted(tracked - set(man_listed))
+    else:
+        uncovered = []
+    man_ok = os.path.isfile(man_path) and not man_missing and not man_mismatch and not uncovered
+    report["checks"]["sha256_manifest"] = {"path": "results/sha256_manifest.txt", "n_listed": len(man_listed),
+                                          "missing": man_missing[:10], "mismatch": man_mismatch[:10],
+                                          "tracked_not_listed": uncovered[:10], "ok": bool(man_ok)}
+    if not man_ok:
         report["ok"] = False
 
     secret_hits = {}
@@ -238,7 +301,7 @@ def main():
         git_report = {"repo": True, "n_commits": int(commits) if commits.isdigit() else commits, "HEAD": sha,
                       "status_clean": status == "", "tracked_files": len(tracked),
                       "branch": g("rev-parse", "--abbrev-ref", "HEAD")}
-        git_ok = git_report["status_clean"] and git_report["n_commits"] == 1
+        git_ok = git_report["status_clean"] and isinstance(git_report["n_commits"], int) and git_report["n_commits"] >= 2
     else:
         git_report = {"repo": False, "note": "no .git yet (commit after verification)"}
         git_ok = True

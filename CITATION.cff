@@ -1,53 +1,70 @@
-# 업데이트: 2026-12-28 13:42 KST
-# Status: published preprint — GitHub Release v1.0.0 (id 500355961) · Zenodo record 25705364 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25705364 · Concept DOI 10.5281/zenodo.25705363
+# 업데이트: 2026-12-28 22:05 KST
+# Status: v1.1.0 Major Revision (local only; not pushed, no Release, no tag, no Zenodo; DOI pending) — prior published version v1.0.0: GitHub Release v1.0.0 (id 500355961) · Zenodo record 25705364 (Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363)
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363; Zenodo record https://zenodo.org/records/25705364; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #202 (Version 3, 2026-12-17; https://conjectures.claude.com/genome-gazing/202), PDB 2OST (Zhao et al. EMBO J 2007, doi:10.1038/sj.emboj.7601672) and the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.1.0 major revision, local; not yet archived; DOI pending — the published version remains v1.0.0: Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363; Zenodo record https://zenodo.org/records/25705364; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #202 (Version 3, 2026-12-17; https://conjectures.claude.com/genome-gazing/202), PDB 2OST (Zhao et al. EMBO J 2007, doi:10.1038/sj.emboj.7601672) and the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md)."
 type: software
-title: "Independent computational audit of Claude Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition, 35-model AlphaFold 3 template-free test of mature tRNA-73 and pre-tRNA-536 (RNA) versus 29-bp dsDNA native / shuffled / ± Mg²⁺ / 2OST-reference"
+title: "Independent computational audit of Claude Conjecture #202 — phage tRNA-insert PD-(D/E)XK nuclease: a seven-condition, 35-model AlphaFold 3 test (inference-time template blocking; MSA and learned memory retained) of mature tRNA-73 and pre-tRNA-536 (RNA) versus 29-bp dsDNA native / shuffled / ± Mg²⁺ / 2OST-reference"
 abstract: >-
   Independent computational audit of Claude Conjecture #202 (some inserts in phage tRNA
   transcripts may be excised by a protein rather than a ribozyme; Version 3, 2026-12-17,
-  status conjecture/Open). Phase 1 re-verifies public records: Enterococcus phage EFP01
-  genome NC_047796.1 (155,053 bp) encodes a 125-aa PD-(D/E)XK endonuclease,
-  YP_009788421.1 (UniProt A0A288TXW0; Pfam PF11645, 98.0 bits, E 2.5e-32), inside a
-  463-nt insert at position 36/37 of a split tRNA-Asn(GTT) gene; mature tRNA 73 nt
-  (identical to NC_106557.1 tRNA-Asn(gtt)); insert ends pair with the anticodon 7/8; and
-  D22/Q35/K37 map to the I-Ssp6803I catalytic D36/Q49/K51 of PDB 2OST (Ca2+-Y18 OP1
-  2.40 A). No prior independent audit of #202 was found on 2026-12-28 in the searched
-  public indexes (0 teams; scoped index statement, not a priority claim). Phase 2: seven
-  AlphaFold Server v3 complex jobs x 5 models = 35 models, all useStructureTemplate=false
-  (0 templates/ directories; 0 _ma_template rows in 35/35 mmCIF; chains verified per
+  status conjecture/Open). v1.1.0 Major Revision (local only; AF3 numbers, model-level
+  JSON and figures unchanged) integrates the 2026-12-28 independent peer-review
+  corrections. SINGLE-SEED CAVEAT: each condition was submitted with one seed; the 5
+  diffusion samples per job are pseudo-replicates (effective n = 1 per condition) and
+  condition and seed effects are not separable; all 5/5, 25/25 and 35/35 counts and range
+  separations are exploratory descriptive statistics only (no permutation p-value
+  claimed). Phase 1 re-verifies public records: Enterococcus phage EFP01 genome
+  NC_047796.1 (155,053 bp) encodes a 125-aa PD-(D/E)XK endonuclease, YP_009788421.1
+  (UniProt A0A288TXW0; Pfam PF11645, 98.0 bits, E 2.5e-32), inside a 463-nt insert at
+  position 36/37 of a split tRNA-Asn(GTT) gene; mature tRNA 73 nt (identical to
+  NC_106557.1 tRNA-Asn(gtt)); insert ends pair with the anticodon 7/8; and D22/Q35/K37 map
+  to the I-Ssp6803I catalytic D36/Q49/K51 of PDB 2OST (Ca2+-Y18 OP1 2.40 A). No prior
+  independent audit of #202 was found on 2026-12-28 in the searched public indexes
+  (0 teams; scoped index statement, not a priority claim). Phase 2: seven AlphaFold
+  Server v3 complex jobs x 5 models = 35 models, all useStructureTemplate=false
+  (inference-time template blocking only; the input MSA and learned memory are retained;
+  0 templates/ directories; 0 _ma_template rows in 35/35 mmCIF; chains verified per
   model from mmCIF sequences and full-data token/atom counts): mature tRNA-Asn(GUU)
   73-nt RNA (seed 202001), intron-containing pre-tRNA-Asn(GTT) 536-nt RNA (seed 202004),
   native 29-bp dsDNA tRNA gene 20-48 (seed 202006), composition-matched shuffled 29-bp
   dsDNA (seed 202007), native + Mg2+ (seed 202010), shuffled + Mg2+ (seed 202011), and a
   2OST-reference 29-bp dsDNA (I-Ssp6803I target DNA, blunt 29-mer; seed 202008). In the
   two Mg2+ jobs AF3 reordered the output chains (A = protein, B = MG, C = DNA-top,
-  D = DNA-bottom) relative to the submitted order. Results: (1) both RNA substrates are
-  negative — tRNA73 ipTM 0.09-0.15, PAE min 19.2-20.9 A, RNA pLDDT 52.8-55.1; pre-tRNA536
-  ipTM 0.10-0.27, pTM 0.23-0.25, PAE min 16.8-26.8 A (median 31.1-31.6 A), RNA pLDDT
-  22.7-23.8 (unfolded/unbound negative; sub-1 A catalytic proximity in m1 is unconfident);
-  (2) 2x2 factorial dsDNA — without Mg2+ the composition-matched shuffle overtakes the
-  native sequence (ipTM 0.64-0.70 vs 0.31-0.38; PAE 2.3-2.5 vs 7.8-8.7 A; complete 5/5
-  separation), and with Mg2+ it still dominates (0.74-0.77 vs 0.50-0.60; PAE 1.7-1.8 vs
-  3.6-4.6 A); (3) a 2OST-like metal-phosphate bridge (Mg2+-D22 2.19-2.38, Q35 2.11-2.20,
-  V36 O 2.25-2.46, Mg2+-DNA phosphate 2.96-3.56 A) forms in 5/5 + 5/5 Mg2+ models, but
-  on D16 (top 14/15, tRNA 33/34) in native and D8 (top 22/23, tRNA 41/42) in shuffled —
-  not the modelled 36/37 junction (14.3-19.8 A from Mg2+); (4) the 2OST-reference DNA is
-  not bound (ipTM 0.13-0.26; pTM 0.58-0.67; PAE 11.4-29.8 A; m3-m4 fully detached at
-  40.4-52.6 A; m0-m2 Arg44 clash 0.77-1.21 A); (5) has_clash = 0.0 in 35/35 models yet
-  29/35 have heavy-atom contacts <2.0 A (19/35 <1.5 A; 117 pairs; minimum 0.59 A).
-  Seven-condition ipTM ranking: shuffled+Mg > shuffled > native+Mg > native > 2OSTref
-  ~ pre-tRNA536 > tRNA73. AF3 supports a sequence-agnostic metal-phosphate-bridged dsDNA
-  docking mode of YP_009788421.1; it does not support mature tRNA binding, pre-tRNA
-  binding, 2OST-target binding or 29-bp sequence specificity. No wet-lab data; not peer
-  reviewed. Published preprint (v1.0.0; Version DOI 10.5281/zenodo.25705364; Concept DOI
-  10.5281/zenodo.25705363; Zenodo record 25705364; GitHub Release v1.0.0).
+  D = DNA-bottom) relative to the submitted order. Results: (1) no confident
+  protein-RNA interaction is predicted for either RNA substrate — tRNA73 ipTM 0.09-0.15,
+  PAE min 19.2-20.9 A, RNA pLDDT 52.8-55.1; pre-tRNA536 ipTM 0.10-0.27, pTM 0.23-0.25,
+  PAE min 16.8-26.8 A (median 31.1-31.6 A), RNA pLDDT 22.7-23.8 (substrate fold
+  unconfident; not used as evidence against RNA engagement); the RNA constructs (73 nt,
+  536 nt) and the 29-bp dsDNA differ in length, structural complexity and prediction
+  difficulty, so the comparison is not like-for-like; RNA substrate exclusion, DNA
+  substrate identity, cleavage position and catalytic mechanism are all insufficient
+  evidence; (2) 2x2 factorial dsDNA (exploratory descriptive only) — without Mg2+ the
+  composition-matched shuffle shows higher interface prediction confidence than the
+  native sequence (ipTM 0.64-0.70 vs 0.31-0.38; PAE 2.3-2.5 vs 7.8-8.7 A; descriptive 5/5
+  separation), and with Mg2+ it still shows higher confidence (0.74-0.77 vs 0.50-0.60;
+  PAE 1.7-1.8 vs 3.6-4.6 A) — AF3 did not reproduce the proposed sequence specificity
+  (audit conclusion, not a biochemical finding); (3) a 2OST-like metal-phosphate bridge
+  (Mg2+-D22 2.19-2.38, Q35 2.11-2.20, V36 O 2.25-2.46, Mg2+-DNA phosphate 2.96-3.56 A) is
+  present in 5/5 + 5/5 Mg2+ models (local geometry only), but on D16 (top 14/15, tRNA
+  33/34) in native and D8 (top 22/23, tRNA 41/42) in shuffled — not the modelled 36/37
+  junction (14.3-19.8 A from Mg2+); (4) the 2OST-reference DNA shows no confident docking
+  (ipTM 0.13-0.26; pTM 0.58-0.67; PAE 11.4-29.8 A; m3-m4 fully detached at 40.4-52.6 A;
+  m0-m2 Arg44 local overlap 0.77-1.21 A); (5) has_clash = 0.0 in 35/35 models is AF3's
+  GLOBAL clash flag (raised only when a chain has >50% clashing residues or >100
+  clashing atom pairs) and does not exclude local overlaps below the global clash
+  thresholds: 29/35 have heavy-atom overlaps <2.0 A (19/35 <1.5 A; 117 pairs; minimum
+  0.59 A); ranking_score = 0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered - 100*has_clash
+  (reproduced in 35/35 models); any ranking-interface-metric mismatch is expected from
+  the official formula, not an algorithm defect. Seven-condition ipTM order:
+  shuffled+Mg > shuffled > native+Mg > native > 2OSTref ~ pre-tRNA536 > tRNA73. No
+  wet-lab data; not peer reviewed. Prior published version: v1.0.0 (Version DOI
+  10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363; Zenodo record 25705364;
+  GitHub Release v1.0.0). v1.1.0 is a local major revision (not pushed; DOI pending).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-28
 license: CC-BY-4.0
 keywords:
@@ -61,20 +78,22 @@ keywords:
   - 2OST I-Ssp6803I
   - AlphaFold 3
   - AlphaFold Server
-  - template-free
+  - inference-time template blocking
+  - single-seed pseudo-replication
+  - exploratory descriptive statistics
   - Mg2+
   - composition-matched shuffle control
   - structural audit
-# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25705364 — Concept DOI (all versions): 10.5281/zenodo.25705363 — Zenodo record (v1.0.0): https://zenodo.org/records/25705364 — GitHub: https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit — Release v1.0.0 (id 500355961): https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 13:42 KST
+# v1.1.0 (this version, local major revision; DOI pending) — prior published version v1.0.0: Version DOI 10.5281/zenodo.25705364 — Concept DOI (all versions): 10.5281/zenodo.25705363 — Zenodo record (v1.0.0): https://zenodo.org/records/25705364 — GitHub: https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit — Release v1.0.0 (id 500355961): https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 22:05 KST
 doi: "10.5281/zenodo.25705364"
 url: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25705364"
-    description: "Version DOI of v1.0.0 (this version; Zenodo record 25705364)"
+    description: "Version DOI of v1.0.0 (prior published version; Zenodo record 25705364) — v1.1.0 local revision has no DOI yet"
   - type: doi
     value: "10.5281/zenodo.25705363"
-    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+    description: "Concept DOI (all versions; currently resolves to v1.0.0)"
   - type: url
     value: "https://zenodo.org/records/25705364"
     description: "Zenodo record (v1.0.0)"
@@ -85,4 +104,4 @@ identifiers:
     value: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit"
     description: "GitHub repository"
 repository-code: "https://github.com/jacobach5025-blip/conj202-trna-endonuclease-audit"
-# 업데이트: 2026-12-28 13:42 KST · v1.0.0 published (Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-28 22:05 KST · v1.1.0 Major Revision (local only; v1.0.0 published Version DOI 10.5281/zenodo.25705364; Concept DOI 10.5281/zenodo.25705363) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

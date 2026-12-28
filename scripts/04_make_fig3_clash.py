@@ -117,7 +117,7 @@ ax.grid(axis="y", alpha=0.16)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 
-# ---------------- C: contradiction summary ----------------
+# ---------------- C: local-overlap summary ----------------
 ax = axes[1, 0]
 x = np.arange(len(ORDER))
 has0 = [sum(1 for r in ROWS if r["condition"] == c and r["has_clash"] == 0.0) for c in ORDER]
